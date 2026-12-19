@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Github, Linkedin, Mail, Download, ExternalLink, MapPin, Award, Briefcase, GraduationCap, ChevronDown } from 'lucide-react';
 import { useScrollAnimation, useTimelineProgress } from '../hooks/useScrollAnimation';
 import ScrambleText from './ScrambleText';
+import TimelineTrack from './TimelineTrack';
 
 const About: React.FC = () => {
   const headingAnimation = useScrollAnimation();
@@ -230,22 +231,20 @@ const About: React.FC = () => {
               </div>
 
               <div ref={experienceTimeline.ref} className="relative pl-7 space-y-6">
-                <span
-                  aria-hidden="true"
-                  className="absolute left-[5px] top-4 bottom-4 w-0.5 rounded-full bg-slate-200 dark:bg-slate-800"
-                />
-                <span
-                  aria-hidden="true"
-                  style={{ transform: `scaleY(${experienceTimeline.progress})` }}
-                  className="timeline-track absolute left-[5px] top-4 bottom-4 w-0.5 rounded-full bg-gradient-to-b from-emerald-500 via-sky-500 to-cyan-400"
-                />
+                <TimelineTrack progress={experienceTimeline.progress} variant="experience" />
                 {experience.map((job, index) => {
                   const isActiveNode = experienceTimeline.progress >= (index === 0 ? 0.05 : 0.45);
                   return (
                     <div
                       key={index}
                       style={{ transitionDelay: `${150 + index * 140}ms` }}
-                      className="timeline-tile group relative rounded-xl p-3.5 border border-transparent hover:border-slate-200/80 dark:hover:border-white/[0.08] hover:bg-slate-50/70 dark:hover:bg-white/[0.025]"
+                      className={`timeline-tile group relative rounded-xl p-3.5 border transition-all duration-300 ${
+                        isActiveNode
+                          ? job.isCurrent
+                            ? 'opacity-100 border-emerald-500/20 bg-emerald-500/[0.03] dark:border-emerald-400/20 dark:bg-emerald-500/[0.04]'
+                            : 'opacity-100 border-sky-500/20 bg-sky-500/[0.025] dark:border-sky-400/20 dark:bg-sky-500/[0.03]'
+                          : 'opacity-65 border-transparent hover:border-slate-200/80 dark:hover:border-white/[0.08] hover:bg-slate-50/70 dark:hover:bg-white/[0.025]'
+                      }`}
                     >
                       <span
                         style={{ transitionDelay: `${180 + index * 140}ms` }}

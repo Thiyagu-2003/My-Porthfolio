@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Mail, Phone, MapPin, Send, Github, Linkedin, CheckCircle2, AlertCircle, Copy, Check } from 'lucide-react';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
+import ScrambleText from './ScrambleText';
 
 const Contact: React.FC = () => {
   const headingAnimation = useScrollAnimation();
@@ -117,7 +118,7 @@ const Contact: React.FC = () => {
           className={`mb-14 scroll-animate ${headingAnimation.isVisible ? 'visible' : ''}`}
         >
           <span className="font-mono text-xs uppercase tracking-widest text-sky-600 dark:text-sky-400 font-semibold block mb-2">
-            05 // Contact
+            <ScrambleText text="05 // Contact" trigger={headingAnimation.isVisible} durationMs={500} />
           </span>
           <h2 className="text-3xl md:text-4xl font-bold mb-3 text-slate-900 dark:text-white">
             Get In Touch

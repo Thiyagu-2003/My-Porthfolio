@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { skills } from '../data/skills';
 import { Cloud, Server, Database, Code, Shield, Settings } from 'lucide-react';
+import ScrambleText from './ScrambleText';
 
 interface SkillCategoryCardProps {
   title: string;
@@ -79,6 +80,7 @@ const SkillCategoryCard: React.FC<SkillCategoryCardProps> = ({ title, icon, item
 const Skills: React.FC = () => {
   const headerRef = useRef<HTMLDivElement>(null);
   const coreTechRef = useRef<HTMLDivElement>(null);
+  const [headerVisible, setHeaderVisible] = useState(false);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -86,6 +88,9 @@ const Skills: React.FC = () => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('visible');
+            if (entry.target === headerRef.current) {
+              setHeaderVisible(true);
+            }
           }
         });
       },
@@ -144,7 +149,7 @@ const Skills: React.FC = () => {
         {/* Section Header */}
         <div ref={headerRef} className="mb-14 scroll-animate">
           <span className="font-mono text-xs uppercase tracking-widest text-sky-600 dark:text-sky-400 font-semibold block mb-2">
-            03 // Capabilities
+            <ScrambleText text="03 // Capabilities" trigger={headerVisible} durationMs={550} />
           </span>
           <h2 className="text-3xl md:text-4xl font-bold mb-3 text-slate-900 dark:text-white">
             Technical Expertise

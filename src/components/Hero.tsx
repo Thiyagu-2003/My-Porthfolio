@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Cloud, Terminal, Server, Layers } from 'lucide-react';
 import HeroTerminal from './HeroTerminal';
+import ScrambleText from './ScrambleText';
 
 const ROLES = ['AWS Cloud Practitioner', 'DevOps Engineer'];
 
@@ -8,35 +9,19 @@ const Hero: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const mouseRef = useRef({ x: 0, y: 0 });
 
-  // Cycling typing headline
+  // Cycling scramble headline
   const [roleIndex, setRoleIndex] = useState(0);
-  const [displayedText, setDisplayedText] = useState('');
-  const [isDeleting, setIsDeleting] = useState(false);
 
   // 3D tilt state
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
-    const currentRole = ROLES[roleIndex];
-    let timeout: ReturnType<typeof setTimeout>;
-
-    if (!isDeleting && displayedText.length < currentRole.length) {
-      timeout = setTimeout(() => {
-        setDisplayedText(currentRole.slice(0, displayedText.length + 1));
-      }, 75);
-    } else if (!isDeleting && displayedText.length === currentRole.length) {
-      timeout = setTimeout(() => setIsDeleting(true), 2200);
-    } else if (isDeleting && displayedText.length > 0) {
-      timeout = setTimeout(() => {
-        setDisplayedText(currentRole.slice(0, displayedText.length - 1));
-      }, 40);
-    } else {
-      setIsDeleting(false);
+    const interval = setInterval(() => {
       setRoleIndex((prev) => (prev + 1) % ROLES.length);
-    }
+    }, 3400);
 
-    return () => clearTimeout(timeout);
-  }, [displayedText, isDeleting, roleIndex]);
+    return () => clearInterval(interval);
+  }, []);
 
   // 3D Projected Rotating Cloud-Node Globe Canvas
   useEffect(() => {
@@ -309,11 +294,11 @@ const Hero: React.FC = () => {
 
         {/* Main Headline */}
         <h1
-          className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-heading font-bold tracking-tight mb-6 min-h-[1.2em] animate-fade-in-up"
+          className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-heading font-bold tracking-tight mb-6 min-h-[2.4em] sm:min-h-[1.2em] animate-fade-in-up"
           style={{ animationDelay: '0.2s' }}
         >
           <span className="bg-gradient-to-r from-slate-900 via-sky-700 to-sky-500 dark:from-white dark:via-sky-200 dark:to-sky-400 bg-clip-text text-transparent">
-            {displayedText}
+            <ScrambleText text={ROLES[roleIndex]} durationMs={650} className="tabular-nums" />
           </span>
           <span className="inline-block w-[3px] h-8 sm:h-11 md:h-14 bg-sky-500 ml-1.5 align-middle rounded-full animate-blink" />
         </h1>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { ExternalLink, Award } from 'lucide-react';
 import { useScrollAnimation, useTimelineProgress } from '../hooks/useScrollAnimation';
+import ScrambleText from './ScrambleText';
 
 const Education: React.FC = () => {
   const headingAnimation = useScrollAnimation();
@@ -70,7 +71,7 @@ const Education: React.FC = () => {
           className={`mb-14 scroll-animate ${headingAnimation.isVisible ? 'visible' : ''}`}
         >
           <span className="font-mono text-xs uppercase tracking-widest text-sky-600 dark:text-sky-400 font-semibold block mb-2">
-            02 // Credentials
+            <ScrambleText text="02 // Credentials" trigger={headingAnimation.isVisible} durationMs={550} />
           </span>
           <h2 className="text-3xl md:text-4xl font-bold mb-3 text-slate-900 dark:text-white">
             Education &amp; Certifications

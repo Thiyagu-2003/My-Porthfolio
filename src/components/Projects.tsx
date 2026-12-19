@@ -3,6 +3,7 @@ import { X, ExternalLink, Github } from 'lucide-react';
 import ProjectCard from './ProjectCard';
 import { projects, ProjectType } from '../data/projects';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
+import ScrambleText from './ScrambleText';
 
 type FilterId = 'all' | 'aws' | 'python';
 
@@ -60,7 +61,7 @@ const Projects: React.FC = () => {
         >
           <div>
             <span className="font-mono text-xs uppercase tracking-widest text-sky-600 dark:text-sky-400 font-semibold block mb-2">
-              04 // Work
+              <ScrambleText text="04 // Work" trigger={headingAnimation.isVisible} durationMs={500} />
             </span>
             <h2 className="text-3xl md:text-4xl font-bold mb-3 text-slate-900 dark:text-white">
               Featured Projects

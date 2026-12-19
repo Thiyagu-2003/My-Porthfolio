@@ -40,6 +40,7 @@ export const skills: SkillCategory[] = [
     title: "Infrastructure Tools",
     items: [
       { name: "Jenkins", image: "/asset/jenkins.svg" },
+      { name: "Sonatype Nexus", image: "/asset/nexus.svg" },
       { name: "Terraform", image: "/asset/Terraform.png" },
       { name: "AWS CLI", image: "/asset/Command Line Interface.png" },
       { name: "PuTTY & WinSCP", image: "/asset/PuTTY.png" }

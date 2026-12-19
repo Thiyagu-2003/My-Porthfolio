@@ -126,7 +126,7 @@ const Skills: React.FC = () => {
     {
       title: 'Development & CI/CD',
       icon: <Code className="w-5 h-5 text-sky-600 dark:text-sky-400" />,
-      items: ['Jenkins', 'Terraform', 'Python', 'PowerShell', 'AWS CLI'],
+      items: ['Jenkins', 'Sonatype Nexus', 'Terraform', 'Python', 'PowerShell', 'AWS CLI'],
     },
     {
       title: 'Systems & Servers',

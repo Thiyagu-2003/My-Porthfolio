@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
-import { Github, Linkedin, Mail, Download, Briefcase, GraduationCap, ChevronDown } from 'lucide-react';
+import { Github, Linkedin, Mail, Download, ExternalLink, MapPin, Award, Briefcase, GraduationCap, ChevronDown } from 'lucide-react';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 
 const About: React.FC = () => {
   const headingAnimation = useScrollAnimation();
   const leftColumnAnimation = useScrollAnimation();
   const rightColumnAnimation = useScrollAnimation({ threshold: 0.1 });
-  const [expandedJobs, setExpandedJobs] = useState<Record<number, boolean>>({});
+  const [expandedJobs, setExpandedJobs] = useState<Record<number, boolean>>({ 0: true });
 
   const toggleJobSummary = (index: number) => {
     setExpandedJobs((prev) => ({ ...prev, [index]: !prev[index] }));
@@ -22,7 +22,7 @@ const About: React.FC = () => {
       logo: '/unipro-logo.png',
       logoBg: 'bg-white p-1.5',
       description:
-        'Managing Windows Server environments, configuring and maintaining IIS (Internet Information Services) web hosting, building and automating CI/CD pipelines with Jenkins, and supporting cloud infrastructure provisioning and system monitoring for reliable application deployments.',
+        'Managing Windows Server environments, configuring and maintaining IIS (Internet Information Services) web hosting, building and automating CI/CD pipelines with Jenkins, managing build artifacts and repositories with Sonatype Nexus, and supporting cloud infrastructure provisioning and system monitoring for reliable application deployments.',
     },
     {
       title: 'Cloud Engineer',
@@ -38,7 +38,7 @@ const About: React.FC = () => {
   ];
 
   return (
-    <section id="about" className="py-24 scroll-mt-20 relative bg-white dark:bg-[#0B0E14] border-t border-slate-200/70 dark:border-white/[0.06]">
+    <section id="about" className="py-24 scroll-mt-20 relative overflow-x-clip bg-white dark:bg-[#0B0E14] border-t border-slate-200/70 dark:border-white/[0.06]">
       <div className="container mx-auto px-4 max-w-6xl">
         {/* Heading */}
         <div
@@ -70,17 +70,30 @@ const About: React.FC = () => {
                 <img
                   src="/Thiyagu2.png"
                   alt="Thiyagu S - AWS Cloud Practitioner"
-                  className="w-full h-full object-cover object-[50%_14%] transition-transform duration-500 group-hover:scale-105"
+                  className="w-full h-full object-cover object-[50%_14%] dark:brightness-95 dark:contrast-[1.03] transition-transform duration-500 group-hover:scale-105"
                 />
+                <div className="hidden dark:block absolute inset-0 shadow-[inset_0_0_28px_rgba(17,22,34,0.55)] pointer-events-none" />
               </div>
 
               <div className="p-6 sm:p-8 pt-3 sm:pt-4 flex flex-col items-center text-center">
                 <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-1">
                   Thiyagu S
                 </h3>
-                <p className="font-mono text-xs uppercase tracking-wider text-sky-600 dark:text-sky-400 font-medium mb-5">
+                <p className="font-mono text-xs uppercase tracking-wider text-sky-600 dark:text-sky-400 font-medium mb-3">
                   DevOps Engineer • AWS Certified
                 </p>
+
+                {/* Quick Context Pills */}
+                <div className="flex flex-wrap justify-center gap-2 mb-5">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">
+                    <MapPin size={12} className="text-sky-600 dark:text-sky-400" />
+                    Chennai, India
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">
+                    <Award size={12} className="text-sky-600 dark:text-sky-400" />
+                    AWS CCP
+                  </span>
+                </div>
 
                 {/* Social Icons */}
                 <div className="flex justify-center gap-3 mb-6">
@@ -132,14 +145,26 @@ const About: React.FC = () => {
                 </div>
 
                 <div className="w-full pt-5 border-t border-slate-200/80 dark:border-slate-800/80">
-                  <a
-                    href="/resume.pdf"
-                    download="Thiyagu_S_Resume.pdf"
-                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-200 text-white dark:text-slate-950 font-semibold text-sm shadow-sm transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98]"
-                  >
-                    <Download size={16} />
-                    Download Resume
-                  </a>
+                  <div className="flex items-center gap-2.5">
+                    <a
+                      href="/resume.pdf"
+                      download="Thiyagu_S_Resume.pdf"
+                      className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-200 text-white dark:text-slate-950 font-semibold text-sm shadow-sm transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98]"
+                    >
+                      <Download size={16} />
+                      Download Resume
+                    </a>
+                    <a
+                      href="/resume.pdf"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Preview Resume PDF"
+                      className="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800/80 dark:hover:bg-slate-700/80 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80 font-semibold text-sm transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98]"
+                    >
+                      <ExternalLink size={15} />
+                      View
+                    </a>
+                  </div>
                   <p className="font-mono text-[11px] text-slate-500 dark:text-slate-400 mt-2.5">
                     PDF • Updated Feb 2026
                   </p>
@@ -186,7 +211,7 @@ const About: React.FC = () => {
                   I&apos;m a DevOps Engineer at Unipro Tech Solutions and an AWS Certified Cloud Practitioner with hands-on experience in cloud infrastructure, Linux administration, and automation. Across my full-time role and AWS re/Start internship, I&apos;ve provisioned and managed environments using EC2, S3, VPC, IAM, RDS, and Lambda.
                 </p>
                 <p>
-                  I focus on automating deployments with Jenkins CI/CD pipelines, managing Windows Server and IIS environments, and maintaining secure, observable cloud systems using Terraform, Python, PowerShell, and Linux.
+                  I focus on automating deployments with Jenkins CI/CD pipelines, managing artifacts with Sonatype Nexus, administering Windows Server and IIS environments, and maintaining secure, observable cloud systems using Terraform, Python, PowerShell, and Linux.
                 </p>
               </div>
             </div>

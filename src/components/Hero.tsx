@@ -1,11 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Cloud, Terminal } from 'lucide-react';
+import { ArrowRight, Cloud, Terminal, Server, Layers } from 'lucide-react';
 
 const Hero: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [displayedText, setDisplayedText] = useState('');
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isTypingComplete, setIsTypingComplete] = useState(false);
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
 
   const fullText = 'AWS Cloud Practitioner';
 
@@ -109,20 +110,95 @@ const Hero: React.FC = () => {
     };
   }, []);
 
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const normX = (e.clientX - rect.left) / rect.width - 0.5;
+    const normY = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({
+      x: -normY * 14,
+      y: normX * 14,
+    });
+  };
+
+  const handleMouseLeave = () => {
+    setTilt({ x: 0, y: 0 });
+  };
+
   return (
     <section
       id="home"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
       className="relative min-h-[100dvh] flex items-center justify-center overflow-hidden pt-28 pb-20 bg-grid-pattern"
     >
       <canvas ref={canvasRef} className="absolute inset-0 z-0 pointer-events-none" />
 
-      {/* Subtle Ambient Radial Spotlights */}
+      {/* Subtle Ambient Radial Spotlights + 3D Geometric Accents */}
       <div
         aria-hidden="true"
         className="absolute inset-0 z-0 pointer-events-none overflow-hidden"
+        style={{ perspective: '1000px' }}
       >
         <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[46rem] h-[28rem] rounded-full bg-sky-500/10 dark:bg-sky-500/15 blur-3xl" />
         <div className="absolute bottom-0 right-1/4 w-[28rem] h-[20rem] rounded-full bg-amber-500/5 dark:bg-amber-500/10 blur-3xl" />
+
+        {/* 3D Floating Glass Cube - Left */}
+        <div
+          className="hidden lg:block absolute top-[20%] left-[8%] w-16 h-16 rounded-2xl border border-sky-500/30 dark:border-sky-400/30 bg-gradient-to-br from-white/60 to-sky-100/25 dark:from-white/[0.07] dark:to-sky-500/[0.05] backdrop-blur-sm shadow-xl shadow-sky-500/10 animate-cube-drift transition-transform duration-200 ease-out"
+          style={{
+            transformStyle: 'preserve-3d',
+            marginLeft: `${tilt.y * 1.2}px`,
+            marginTop: `${-tilt.x * 1.2}px`,
+          }}
+        >
+          <div className="absolute inset-2 rounded-xl border border-sky-500/25 dark:border-sky-400/20" />
+        </div>
+
+        {/* 3D Floating Glass Cube - Right */}
+        <div
+          className="hidden lg:block absolute bottom-[22%] right-[8%] w-20 h-20 rounded-2xl border border-slate-300/70 dark:border-white/[0.12] bg-gradient-to-tr from-white/60 to-sky-200/25 dark:from-white/[0.06] dark:to-sky-400/[0.06] backdrop-blur-sm shadow-xl shadow-slate-900/5 dark:shadow-black/40 animate-cube-drift transition-transform duration-200 ease-out"
+          style={{
+            animationDelay: '-3s',
+            transformStyle: 'preserve-3d',
+            marginRight: `${-tilt.y * 1.4}px`,
+            marginBottom: `${tilt.x * 1.4}px`,
+          }}
+        >
+          <div className="absolute inset-2.5 rounded-xl border border-sky-500/20 dark:border-white/[0.08]" />
+        </div>
+
+        {/* Floating 3D Cloud Chip - Outer Left (away from photo) */}
+        <div
+          className="hidden md:block absolute top-[44%] left-[6%] lg:left-[12%] transition-transform duration-200 ease-out"
+          style={{
+            transform: `translate3d(${tilt.y * 1.6}px, ${-tilt.x * 1.6}px, 0)`,
+          }}
+        >
+          <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/90 dark:bg-[#131926]/90 border border-slate-200/90 dark:border-white/15 shadow-lg shadow-slate-900/10 dark:shadow-black/50 backdrop-blur-md animate-float-3d">
+            <Server size={14} className="text-sky-500" />
+            <span className="font-mono text-xs font-semibold text-slate-800 dark:text-slate-100 whitespace-nowrap">
+              AWS • IaC
+            </span>
+          </div>
+        </div>
+
+        {/* Floating 3D DevOps Chip - Outer Right (away from photo) */}
+        <div
+          className="hidden md:block absolute top-[32%] right-[6%] lg:right-[12%] transition-transform duration-200 ease-out"
+          style={{
+            transform: `translate3d(${-tilt.y * 1.8}px, ${tilt.x * 1.8}px, 0)`,
+          }}
+        >
+          <div
+            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/90 dark:bg-[#131926]/90 border border-slate-200/90 dark:border-white/15 shadow-lg shadow-slate-900/10 dark:shadow-black/50 backdrop-blur-md animate-float-3d"
+            style={{ animationDelay: '-2.2s' }}
+          >
+            <Layers size={14} className="text-emerald-500" />
+            <span className="font-mono text-xs font-semibold text-slate-800 dark:text-slate-100 whitespace-nowrap">
+              DevOps
+            </span>
+          </div>
+        </div>
       </div>
 
       {/* Content */}
@@ -135,16 +211,40 @@ const Hero: React.FC = () => {
           </span>
         </div>
 
-        {/* Profile Portrait */}
-        <div className="mb-8 flex justify-center animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
-          <div className="relative group">
-            <div className="absolute -inset-1 rounded-3xl bg-gradient-to-tr from-sky-500/40 via-cyan-400/20 to-amber-400/30 blur-md opacity-70 group-hover:opacity-100 transition-opacity duration-500" />
-            <div className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-3xl overflow-hidden border border-white/80 dark:border-slate-700/80 shadow-2xl shadow-slate-900/10 dark:shadow-black/50 bg-slate-200 dark:bg-slate-800">
+        {/* 3D Interactive Profile Portrait */}
+        <div
+          className="mb-10 flex justify-center animate-fade-in-up"
+          style={{ animationDelay: '0.1s', perspective: '1100px' }}
+        >
+          <div
+            className="relative group transition-transform duration-200 ease-out"
+            style={{
+              transformStyle: 'preserve-3d',
+              transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
+            }}
+          >
+            {/* 3D Orbital Ring */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-6 rounded-full border border-dashed border-sky-500/35 dark:border-sky-400/30 animate-spin-3d-slow"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-3 rounded-3xl bg-gradient-to-tr from-sky-500/30 via-cyan-400/15 to-amber-400/25 blur-lg opacity-75 group-hover:opacity-100 transition-opacity duration-500"
+              style={{ transform: 'translateZ(-20px)' }}
+            />
+
+            {/* Main 3D Portrait Card */}
+            <div
+              className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-3xl overflow-hidden border border-white/90 dark:border-white/15 shadow-[0_24px_48px_-12px_rgba(15,23,42,0.25)] dark:shadow-[0_24px_48px_-12px_rgba(0,0,0,0.75)] bg-slate-200 dark:bg-slate-800"
+              style={{ transform: 'translateZ(20px)' }}
+            >
               <img
                 src="/Thiyagu2.png"
                 alt="Thiyagu S - AWS Cloud Practitioner"
                 className="w-full h-full object-top object-cover transition-transform duration-500 group-hover:scale-105"
               />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-white/25 opacity-60" />
             </div>
           </div>
         </div>
@@ -159,9 +259,9 @@ const Hero: React.FC = () => {
             {'Thiyagu S'.split('').map((char, idx) => (
               <span
                 key={idx}
-                className="inline-block animate-letter-pop bg-gradient-to-r from-slate-900 via-sky-500 to-slate-900 dark:from-white dark:via-sky-400 dark:to-white bg-clip-text text-transparent animate-text-shimmer transition-transform duration-200 group-hover:-translate-y-0.5"
+                className="inline-block animate-name-wave bg-gradient-to-r from-slate-900 via-sky-500 to-slate-900 dark:from-white dark:via-sky-400 dark:to-white bg-clip-text text-transparent transition-transform duration-200 group-hover:-translate-y-1"
                 style={{
-                  animationDelay: `${0.2 + idx * 0.045}s, ${idx * 0.08}s`,
+                  animationDelay: `${0.15 + idx * 0.04}s, ${idx * 0.08}s, ${idx * 0.12}s`,
                 }}
               >
                 {char === ' ' ? '\u00A0' : char}

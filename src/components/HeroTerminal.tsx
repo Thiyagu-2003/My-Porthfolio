@@ -320,6 +320,16 @@ const HeroTerminal: React.FC = () => {
               Tab ↹
             </button>
           )}
+          {input.trim().length > 0 && (
+            <button
+              type="submit"
+              onClick={(e) => e.stopPropagation()}
+              aria-label="Run terminal command"
+              className="flex-shrink-0 text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 active:scale-95 transition-all"
+            >
+              Run ↵
+            </button>
+          )}
         </form>
 
         {/* Quick Command Pills (dynamically shows matching autocomplete suggestions when typing) */}

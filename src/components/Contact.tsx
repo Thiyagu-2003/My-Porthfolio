@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Send, Github, Linkedin, CheckCircle2, AlertCircle } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, Github, Linkedin, CheckCircle2, AlertCircle, Copy, Check } from 'lucide-react';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 
 const Contact: React.FC = () => {
@@ -20,6 +20,17 @@ const Contact: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [submitError, setSubmitError] = useState('');
+  const [copiedField, setCopiedField] = useState<'email' | 'phone' | null>(null);
+
+  const handleCopy = async (value: string, field: 'email' | 'phone') => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopiedField(field);
+      setTimeout(() => setCopiedField(null), 2000);
+    } catch {
+      // Clipboard API unavailable
+    }
+  };
 
   const validateForm = () => {
     const errors = { name: '', email: '', message: '' };
@@ -126,40 +137,74 @@ const Contact: React.FC = () => {
 
             <div className="space-y-5">
               {/* Email */}
-              <a
-                href="mailto:thiyaguscloud@gmail.com"
-                className="flex items-start gap-4 p-3 -mx-3 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group"
-              >
-                <div className="p-2.5 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20 flex-shrink-0">
-                  <Mail size={18} />
-                </div>
-                <div className="min-w-0">
-                  <p className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-0.5">
-                    Email
-                  </p>
-                  <p className="text-sm sm:text-base font-medium text-slate-900 dark:text-slate-100 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors break-all">
-                    thiyaguscloud@gmail.com
-                  </p>
-                </div>
-              </a>
+              <div className="flex items-start justify-between gap-2 p-3 -mx-3 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group">
+                <a
+                  href="mailto:thiyaguscloud@gmail.com"
+                  className="flex items-start gap-4 min-w-0 flex-1"
+                >
+                  <div className="p-2.5 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20 flex-shrink-0">
+                    <Mail size={18} />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-0.5">
+                      Email
+                    </p>
+                    <p className="text-sm sm:text-base font-medium text-slate-900 dark:text-slate-100 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors break-all">
+                      thiyaguscloud@gmail.com
+                    </p>
+                  </div>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => handleCopy('thiyaguscloud@gmail.com', 'email')}
+                  aria-label="Copy email address"
+                  className="p-2 rounded-lg text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors flex-shrink-0"
+                  title="Copy email"
+                >
+                  {copiedField === 'email' ? (
+                    <span className="inline-flex items-center gap-1 text-[11px] font-mono text-emerald-600 dark:text-emerald-400">
+                      <Check size={14} /> Copied
+                    </span>
+                  ) : (
+                    <Copy size={15} />
+                  )}
+                </button>
+              </div>
 
               {/* Phone */}
-              <a
-                href="tel:+918015113607"
-                className="flex items-start gap-4 p-3 -mx-3 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group"
-              >
-                <div className="p-2.5 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20 flex-shrink-0">
-                  <Phone size={18} />
-                </div>
-                <div>
-                  <p className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-0.5">
-                    Phone
-                  </p>
-                  <p className="text-sm sm:text-base font-medium text-slate-900 dark:text-slate-100 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors tabular-nums">
-                    +91 8015113607
-                  </p>
-                </div>
-              </a>
+              <div className="flex items-start justify-between gap-2 p-3 -mx-3 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group">
+                <a
+                  href="tel:+918015113607"
+                  className="flex items-start gap-4 min-w-0 flex-1"
+                >
+                  <div className="p-2.5 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20 flex-shrink-0">
+                    <Phone size={18} />
+                  </div>
+                  <div>
+                    <p className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-0.5">
+                      Phone
+                    </p>
+                    <p className="text-sm sm:text-base font-medium text-slate-900 dark:text-slate-100 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors tabular-nums">
+                      +91 8015113607
+                    </p>
+                  </div>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => handleCopy('+918015113607', 'phone')}
+                  aria-label="Copy phone number"
+                  className="p-2 rounded-lg text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors flex-shrink-0"
+                  title="Copy phone"
+                >
+                  {copiedField === 'phone' ? (
+                    <span className="inline-flex items-center gap-1 text-[11px] font-mono text-emerald-600 dark:text-emerald-400">
+                      <Check size={14} /> Copied
+                    </span>
+                  ) : (
+                    <Copy size={15} />
+                  )}
+                </button>
+              </div>
 
               {/* Location */}
               <div className="flex items-start gap-4 p-3 -mx-3 rounded-xl">

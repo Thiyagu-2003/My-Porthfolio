@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { X, ExternalLink, Github } from 'lucide-react';
 import ProjectCard from './ProjectCard';
 import { projects, ProjectType } from '../data/projects';
@@ -16,6 +16,25 @@ const Projects: React.FC = () => {
   const headingAnimation = useScrollAnimation();
   const [activeFilter, setActiveFilter] = useState<FilterId>('all');
   const [selectedProject, setSelectedProject] = useState<ProjectType | null>(null);
+
+  useEffect(() => {
+    if (!selectedProject) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setSelectedProject(null);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [selectedProject]);
 
   const filteredProjects = projects.filter((project) => {
     if (activeFilter === 'all') return true;

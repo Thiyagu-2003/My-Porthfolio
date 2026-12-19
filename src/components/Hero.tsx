@@ -211,13 +211,13 @@ const Hero: React.FC = () => {
           </span>
         </div>
 
-        {/* 3D Interactive Profile Portrait */}
+        {/* 3D Interactive Cloud/DevOps Terminal Card */}
         <div
-          className="mb-10 flex justify-center animate-fade-in-up"
+          className="mb-9 flex justify-center animate-fade-in-up"
           style={{ animationDelay: '0.1s', perspective: '1100px' }}
         >
           <div
-            className="relative group transition-transform duration-200 ease-out"
+            className="relative group w-full max-w-md transition-transform duration-200 ease-out text-left"
             style={{
               transformStyle: 'preserve-3d',
               transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
@@ -226,25 +226,62 @@ const Hero: React.FC = () => {
             {/* 3D Orbital Ring */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-6 rounded-full border border-dashed border-sky-500/35 dark:border-sky-400/30 animate-spin-3d-slow"
+              className="pointer-events-none absolute -inset-5 rounded-full border border-dashed border-sky-500/30 dark:border-sky-400/25 animate-spin-3d-slow"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-3 rounded-3xl bg-gradient-to-tr from-sky-500/30 via-cyan-400/15 to-amber-400/25 blur-lg opacity-75 group-hover:opacity-100 transition-opacity duration-500"
+              className="pointer-events-none absolute -inset-2 rounded-3xl bg-gradient-to-tr from-sky-500/25 via-cyan-400/15 to-emerald-400/20 blur-xl opacity-75 group-hover:opacity-100 transition-opacity duration-500"
               style={{ transform: 'translateZ(-20px)' }}
             />
 
-            {/* Main 3D Portrait Card */}
+            {/* Main 3D Terminal Window */}
             <div
-              className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-3xl overflow-hidden border border-white/90 dark:border-white/15 shadow-[0_24px_48px_-12px_rgba(15,23,42,0.25)] dark:shadow-[0_24px_48px_-12px_rgba(0,0,0,0.75)] bg-slate-200 dark:bg-slate-800"
-              style={{ transform: 'translateZ(20px)' }}
+              className="relative rounded-2xl overflow-hidden border border-slate-200/90 dark:border-white/[0.12] bg-white/90 dark:bg-[#0D121D]/90 backdrop-blur-xl shadow-[0_24px_48px_-12px_rgba(15,23,42,0.18)] dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_24px_48px_-12px_rgba(0,0,0,0.8)]"
+              style={{ transform: 'translateZ(24px)' }}
             >
-              <img
-                src="/Thiyagu2.png"
-                alt="Thiyagu S - AWS Cloud Practitioner"
-                className="w-full h-full object-top object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-white/25 opacity-60" />
+              {/* Terminal Top Bar */}
+              <div className="flex items-center justify-between px-4 py-2.5 border-b border-slate-200/80 dark:border-white/[0.08] bg-slate-100/70 dark:bg-white/[0.03]">
+                <div className="flex items-center gap-1.5">
+                  <span className="w-2.5 h-2.5 rounded-full bg-rose-400/90" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-amber-400/90" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/90" />
+                </div>
+                <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                  thiyagu@aws-cloud:~
+                </span>
+                <span className="inline-flex items-center gap-1 font-mono text-[10px] text-emerald-600 dark:text-emerald-400">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  online
+                </span>
+              </div>
+
+              {/* Terminal Body */}
+              <div className="p-4 sm:p-5 font-mono text-xs sm:text-[13px] space-y-2 leading-relaxed">
+                <div className="flex items-center gap-2">
+                  <span className="text-sky-600 dark:text-sky-400 font-semibold">$</span>
+                  <span className="text-slate-500 dark:text-slate-400">role</span>
+                  <span className="text-slate-400 dark:text-slate-500">→</span>
+                  <span className="text-slate-900 dark:text-slate-100 font-medium">
+                    DevOps &amp; AWS Cloud Engineer
+                  </span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-sky-600 dark:text-sky-400 font-semibold">$</span>
+                  <span className="text-slate-500 dark:text-slate-400">certs</span>
+                  <span className="text-slate-400 dark:text-slate-500">→</span>
+                  <span className="text-amber-600 dark:text-amber-400 font-medium">
+                    AWS CCP • Linux (LFS101)
+                  </span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-sky-600 dark:text-sky-400 font-semibold">$</span>
+                  <span className="text-slate-500 dark:text-slate-400">stack</span>
+                  <span className="text-slate-400 dark:text-slate-500">→</span>
+                  <span className="text-slate-700 dark:text-slate-300">
+                    EC2 · S3 · VPC · Terraform · Python
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
         </div>

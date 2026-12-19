@@ -1,173 +1,199 @@
 import React from 'react';
-import { ExternalLink } from 'lucide-react';
+import { ExternalLink, Award } from 'lucide-react';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
-
-
-//import { Award, BookOpen, ExternalLink } from 'lucide-react'; for medal and publication icons
-
 
 const Education: React.FC = () => {
   const headingAnimation = useScrollAnimation();
   const leftColumnAnimation = useScrollAnimation();
   const rightColumnAnimation = useScrollAnimation();
+
   const education = [
     {
-      degree: "AWS re/Start Cloud Computing Program",
-      institution: "Cultus Education & Technology Service",
-      year: ": Jul 2025 - Nov 2025",
-      college: "Sponsored by TNSDC & Naan Mudhalvan",
-      focus: "AWS Cloud, Linux, Python, MySQL, Networking, and Security",
+      degree: 'AWS re/Start Cloud Computing Program',
+      institution: 'Cultus Education & Technology Service',
+      year: 'Jul 2025 – Nov 2025',
+      college: 'Sponsored by TNSDC & Naan Mudhalvan',
+      focus: 'AWS Cloud, Linux, Python, MySQL, Networking, and Security',
       achievements: [
-        "Completed 12-week AWS re/Start program",
-        "Hands-on experience in cloud fundamentals and problem-solving",
-        "Developed practical skills in Linux, Python scripting, and AWS services"
-      ]
+        'Completed 12-week intensive AWS re/Start program',
+        'Hands-on experience in cloud fundamentals and troubleshooting',
+        'Developed practical skills in Linux, Python scripting, and AWS services',
+      ],
     },
-
     {
-      degree: "BCA (Bachelor of Computer Applications)",
-      institution: "University of Madras",
-      year: "2022-2025",
-      college: "Dharmamurthi Rao Bahadur Calavala Cunnan Chetty Hindu College",
-      focus: "Computer Applications & IT",
-      achievements: ["First Class with Distinction", "Project Leader", "Final Year Project: Python GUI Based Voice Assistant"]
-    }
+      degree: 'BCA (Bachelor of Computer Applications)',
+      institution: 'University of Madras',
+      year: '2022 – 2025',
+      college: 'Dharmamurthi Rao Bahadur Calavala Cunnan Chetty Hindu College',
+      focus: 'Computer Applications & IT',
+      achievements: [
+        'First Class with Distinction',
+        'Project Leader',
+        'Final Year Project: Python GUI Based Voice Assistant',
+      ],
+    },
   ];
 
   const certifications = [
     {
-      name: "AWS Certified Cloud Practitioner",
-      issuer: "Amazon Web Services",
-      year: "2025",
-      credentialId: "6af4ce09-0416-4ce9-a818-cf09739b5990",
-      link: "https://www.credly.com/badges/6af4ce09-0416-4ce9-a818-cf09739b5990/public_url",
-      badge: "/aws-certified-cloud-practitioner.png"
+      name: 'AWS Certified Cloud Practitioner',
+      issuer: 'Amazon Web Services',
+      year: '2025',
+      credentialId: '6af4ce09-0416-4ce9-a818-cf09739b5990',
+      link: 'https://www.credly.com/badges/6af4ce09-0416-4ce9-a818-cf09739b5990/public_url',
+      badge: '/aws-certified-cloud-practitioner.png',
     },
     {
-      name: "AWS Re/start Graduate",
-      issuer: "Amazon Web Services",
-      year: "2025",
-      credentialId: "8ca6f86f-663d-4308-9940-0e4c4661f07a",
-      link: "https://www.credly.com/badges/8ca6f86f-663d-4308-9940-0e4c4661f07a/",
-      badge: "/aws-re-start-graduate.png"
+      name: 'AWS re/Start Graduate',
+      issuer: 'Amazon Web Services',
+      year: '2025',
+      credentialId: '8ca6f86f-663d-4308-9940-0e4c4661f07a',
+      link: 'https://www.credly.com/badges/8ca6f86f-663d-4308-9940-0e4c4661f07a/',
+      badge: '/aws-re-start-graduate.png',
     },
     {
-      name: "LFS101: Introduction to Linux",
-      issuer: "The Linux Foundation",
-      year: "2026",
-      credentialId: "75ea92cc-1a07-4a10-a291-3758a0589de7",
-      link: "https://www.credly.com/earner/earned/badge/75ea92cc-1a07-4a10-a291-3758a0589de7",
-      badge: "/linux-bage.png"
+      name: 'LFS101: Introduction to Linux',
+      issuer: 'The Linux Foundation',
+      year: '2026',
+      credentialId: '75ea92cc-1a07-4a10-a291-3758a0589de7',
+      link: 'https://www.credly.com/earner/earned/badge/75ea92cc-1a07-4a10-a291-3758a0589de7',
+      badge: '/linux-bage.png',
     },
   ];
 
   return (
-    <section id="education" className="py-20 bg-gray-50 dark:bg-gray-800">
-      <div className="container mx-auto px-4">
-        <div ref={headingAnimation.ref} className={`text-center mb-16 scroll-animate ${headingAnimation.isVisible ? 'visible' : ''}`}>
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Education & Certifications</h2>
-          <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            Academic background and professional certifications in Computer Applications and AWS Cloud Computing
+    <section id="education" className="py-24 scroll-mt-20 bg-slate-50 dark:bg-[#07090E] border-t border-slate-200/70 dark:border-white/[0.06]">
+      <div className="container mx-auto px-4 max-w-6xl">
+        <div
+          ref={headingAnimation.ref}
+          className={`mb-14 scroll-animate ${headingAnimation.isVisible ? 'visible' : ''}`}
+        >
+          <span className="font-mono text-xs uppercase tracking-widest text-sky-600 dark:text-sky-400 font-semibold block mb-2">
+            02 // Credentials
+          </span>
+          <h2 className="text-3xl md:text-4xl font-bold mb-3 text-slate-900 dark:text-white">
+            Education &amp; Certifications
+          </h2>
+          <p className="text-slate-600 dark:text-slate-400 max-w-2xl text-base sm:text-lg">
+            Academic foundation and industry-recognized certifications in AWS Cloud and Linux.
           </p>
         </div>
 
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* LEFT SIDE — ACADEMIC */}
-          <div ref={leftColumnAnimation.ref} className={`lg:col-span-2 scroll-animate-left ${leftColumnAnimation.isVisible ? 'visible' : ''}`}>
-            <div className="bg-white dark:bg-gray-900 rounded-xl shadow-md p-8">
-              <h3 className="text-2xl font-bold mb-6">Academic Education</h3>
+          <div
+            ref={leftColumnAnimation.ref}
+            className={`lg:col-span-7 scroll-animate-left ${
+              leftColumnAnimation.isVisible ? 'visible' : ''
+            }`}
+          >
+            <div className="surface-card p-6 sm:p-8">
+              <h3 className="text-xl font-bold mb-8 text-slate-900 dark:text-white">
+                Academic &amp; Training
+              </h3>
 
               <div className="space-y-8">
                 {education.map((edu, index) => (
-                  <div key={index} className="border-b border-gray-200 dark:border-gray-700 last:border-0 pb-6 last:pb-0">
-                    <div className="flex items-start">
-                      <div className="mr-4">
-                        <div className="w-3 h-3 rounded-full bg-indigo-600"></div>
-                        {index < education.length - 1 && (
-                          <div className="w-0.5 h-full bg-gray-200 dark:bg-gray-700 ml-1.5 my-2"></div>
-                        )}
-                      </div>
+                  <div
+                    key={index}
+                    className="relative pl-6 border-l-2 border-slate-200 dark:border-slate-800 pb-2 last:pb-0"
+                  >
+                    <span className="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-sky-500 ring-4 ring-white dark:ring-slate-900" />
 
-                      <div>
-                        <h4 className="text-xl font-bold text-gray-900 dark:text-white">{edu.degree}</h4>
-                        <p className="text-indigo-600 dark:text-indigo-400">{edu.institution}</p>
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
+                      <h4 className="text-lg font-bold text-slate-900 dark:text-white">
+                        {edu.degree}
+                      </h4>
+                      <span className="font-mono text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 tabular-nums">
+                        {edu.year}
+                      </span>
+                    </div>
 
-                        {edu.college && (
-                          <p className="text-gray-600 dark:text-gray-400 text-sm">{edu.college}</p>
-                        )}
+                    <p className="text-sm font-semibold text-sky-600 dark:text-sky-400">
+                      {edu.institution}
+                    </p>
 
-                        <p className="text-gray-600 dark:text-gray-400 mb-2">Year{edu.year}</p>
+                    {edu.college && (
+                      <p className="text-slate-500 dark:text-slate-400 text-xs mt-1">
+                        {edu.college}
+                      </p>
+                    )}
 
-                        {edu.focus && (
-                          <p className="text-gray-600 dark:text-gray-400 mb-2">
-                            <span className="font-medium">Focus:</span> {edu.focus}
-                          </p>
-                        )}
+                    {edu.focus && (
+                      <p className="text-sm text-slate-600 dark:text-slate-300 mt-3 mb-3">
+                        <span className="font-semibold text-slate-800 dark:text-slate-200">Focus:</span>{' '}
+                        {edu.focus}
+                      </p>
+                    )}
 
-                        <ul className="list-disc list-inside text-gray-600 dark:text-gray-400 text-sm">
-                          {edu.achievements.map((achievement, i) => (
-                            <li key={i}>{achievement}</li>
-                          ))}
-                        </ul>
+                    <ul className="space-y-1.5 text-sm text-slate-600 dark:text-slate-400">
+                      {edu.achievements.map((achievement, i) => (
+                        <li key={i} className="flex items-start gap-2">
+                          <span className="mt-2 w-1.5 h-1.5 rounded-full bg-sky-500/70 flex-shrink-0" />
+                          <span>{achievement}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* RIGHT SIDE — CERTIFICATIONS */}
+          <div
+            ref={rightColumnAnimation.ref}
+            className={`lg:col-span-5 scroll-animate-right ${
+              rightColumnAnimation.isVisible ? 'visible' : ''
+            }`}
+          >
+            <div className="surface-card p-6 sm:p-8">
+              <div className="flex items-center gap-2.5 mb-6">
+                <div className="p-2 rounded-lg bg-amber-500/10 text-amber-500">
+                  <Award size={18} />
+                </div>
+                <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+                  Certifications
+                </h3>
+              </div>
+
+              <div className="space-y-4">
+                {certifications.map((cert, index) => (
+                  <div
+                    key={index}
+                    className="p-4 rounded-xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.06] hover:border-sky-500/40 dark:hover:border-sky-400/40 transition-colors duration-200"
+                  >
+                    <div className="flex items-start gap-4">
+                      <img
+                        src={cert.badge}
+                        alt={cert.name}
+                        className="w-16 h-16 object-contain rounded-lg bg-white dark:bg-slate-900 p-1.5 border border-slate-200/70 dark:border-slate-700/70 flex-shrink-0"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <h4 className="font-bold text-sm sm:text-base text-slate-900 dark:text-white leading-snug">
+                          {cert.name}
+                        </h4>
+                        <p className="text-xs font-medium text-sky-600 dark:text-sky-400 mt-0.5">
+                          {cert.issuer} • <span className="tabular-nums">{cert.year}</span>
+                        </p>
+                        <p className="font-mono text-[11px] text-slate-500 dark:text-slate-400 mt-1.5 truncate">
+                          ID: {cert.credentialId}
+                        </p>
+                        <a
+                          href={cert.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-sky-600 dark:hover:text-sky-400 mt-2.5 transition-colors"
+                        >
+                          <ExternalLink size={13} />
+                          Verify on Credly
+                        </a>
                       </div>
                     </div>
                   </div>
                 ))}
               </div>
-
             </div>
-          </div>
-
-          {/* RIGHT SIDE — CERTIFICATIONS */}
-          <div ref={rightColumnAnimation.ref} className={`lg:col-span-1 scroll-animate-right ${rightColumnAnimation.isVisible ? 'visible' : ''}`}>
-
-            <div className="bg-white dark:bg-gray-900 rounded-xl shadow-md p-8 mb-8">
-              <h3 className="text-2xl font-bold mb-6">Certifications</h3>
-
-              <div className="space-y-8">
-                {certifications.map((cert, index) => (
-                  <div key={index} className="border-b border-gray-200 dark:border-gray-700 last:border-0 pb-6 last:pb-0">
-
-                    {/* Badge Display */}
-                    <img
-                      src={cert.badge}
-                      alt={cert.name}
-                      className="w-28 mx-auto mb-4 rounded-lg shadow"
-                    />
-
-                    <h4 className="font-bold text-gray-900 dark:text-white text-center">{cert.name}</h4>
-                    <p className="text-indigo-600 dark:text-indigo-400 text-center">{cert.issuer}</p>
-                    <p className="text-gray-600 dark:text-gray-400 text-sm text-center">Issued {cert.year}</p>
-                    <p className="text-gray-500 dark:text-gray-400 text-sm text-center mb-3">Credential ID: {cert.credentialId}</p>
-
-                    <a
-                      href={cert.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex justify-center items-center text-sm text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors"
-                    >
-                      <ExternalLink size={16} className="mr-1" />
-                      View Certificate
-                    </a>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Extra Boxes */}
-            {/* <div className="grid grid-cols-2 gap-4">
-              <div className="bg-white dark:bg-gray-900 p-6 rounded-xl shadow-md text-center">
-                <Award className="w-8 h-8 text-indigo-600 mx-auto mb-2" />
-                <h4 className="font-bold">Honors</h4>
-                <p className="text-gray-600 dark:text-gray-400 text-sm">Magna Cum Laude</p>
-              </div>
-              <div className="bg-white dark:bg-gray-900 p-6 rounded-xl shadow-md text-center">
-                <BookOpen className="w-8 h-8 text-indigo-600 mx-auto mb-2" />
-                <h4 className="font-bold">Publications</h4>
-                <p className="text-gray-600 dark:text-gray-400 text-sm">Academic Projects</p>
-              </div>
-            </div> */}
-
           </div>
         </div>
       </div>

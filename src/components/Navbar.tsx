@@ -7,71 +7,109 @@ interface NavbarProps {
   toggleDarkMode: () => void;
 }
 
+const navItems = [
+  { label: 'About', href: '#about' },
+  { label: 'Education', href: '#education' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Contact', href: '#contact' },
+];
+
 const Navbar: React.FC<NavbarProps> = ({ darkMode, toggleDarkMode }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
+      setIsScrolled(window.scrollY > 16);
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const toggleMenu = () => {
-    setIsOpen(!isOpen);
-  };
+  const toggleMenu = () => setIsOpen((prev) => !prev);
+  const closeMenu = () => setIsOpen(false);
 
   return (
-    <nav className={`fixed w-full z-50 transition-all duration-300 ${
-      isScrolled ? 'bg-white/90 dark:bg-gray-900/90 backdrop-blur-md shadow-md py-2' : 'bg-transparent py-4'
-    } dark:text-white`}>
-      <div className="container mx-auto px-4 md:px-8">
-        <div className="flex justify-between items-center">
-          <div className="flex items-center">
-            <span className="font-bold text-xl md:text-2xl bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-              Thiyagu | AWS Certified Cloud Practitioner
+    <header
+      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+        isScrolled ? 'py-3' : 'py-5'
+      }`}
+    >
+      <div className="container mx-auto px-4 md:px-8 max-w-6xl">
+        <nav
+          aria-label="Primary"
+          className={`flex items-center justify-between rounded-2xl px-4 sm:px-6 transition-all duration-300 ${
+            isScrolled
+              ? 'py-2.5 bg-white/85 dark:bg-[#0D111A]/85 backdrop-blur-xl border border-slate-200/80 dark:border-white/[0.08] shadow-lg shadow-slate-900/5 dark:shadow-black/50'
+              : 'py-2 bg-transparent border border-transparent'
+          }`}
+        >
+          {/* Brand */}
+          <a
+            href="#home"
+            className="flex items-center gap-2.5 group"
+          >
+            <span className="w-2.5 h-2.5 rounded-full bg-sky-500 ring-4 ring-sky-500/20 group-hover:scale-110 transition-transform" />
+            <span className="font-heading font-bold text-lg sm:text-xl tracking-tight text-slate-900 dark:text-white">
+              Thiyagu S
             </span>
-          </div>
+            <span className="hidden sm:inline-block font-mono text-[11px] uppercase tracking-wider px-2 py-0.5 rounded-md bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20">
+              AWS Cloud
+            </span>
+          </a>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
-            <a href="#about" className="nav-link">About</a>
-            <a href="#education" className="nav-link">Education</a>
-            <a href="#skills" className="nav-link">Skills</a>
-            <a href="#projects" className="nav-link">Projects</a>
-            <a href="#contact" className="nav-link">Contact</a>
-            <ThemeToggle darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
+          <div className="hidden md:flex items-center gap-7">
+            {navItems.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="nav-link relative py-1 after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-0 after:h-[2px] after:bg-sky-500 after:transition-all after:duration-200 hover:after:w-full"
+              >
+                {item.label}
+              </a>
+            ))}
+            <div className="pl-2 border-l border-slate-200 dark:border-slate-800">
+              <ThemeToggle darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
+            </div>
           </div>
 
           {/* Mobile Navigation Toggle */}
-          <div className="flex items-center md:hidden">
+          <div className="flex items-center gap-2.5 md:hidden">
             <ThemeToggle darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
-            <button 
-              className="ml-4 p-1 focus:outline-none"
+            <button
+              type="button"
+              className="p-2 rounded-xl bg-slate-100/80 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 transition-colors"
               onClick={toggleMenu}
+              aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={isOpen}
             >
-              {isOpen ? <X size={24} /> : <Menu size={24} />}
+              {isOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
-        </div>
+        </nav>
 
         {/* Mobile Navigation Menu */}
         {isOpen && (
-          <div className="md:hidden bg-white dark:bg-gray-900 mt-4 py-4 px-4 rounded-lg shadow-lg absolute left-4 right-4 transition-all duration-300 ease-in-out">
-            <div className="flex flex-col space-y-4">
-              <a href="#about" className="nav-link py-2" onClick={toggleMenu}>About</a>
-              <a href="#education" className="nav-link py-2" onClick={toggleMenu}>Education</a>
-              <a href="#skills" className="nav-link py-2" onClick={toggleMenu}>Skills</a>
-              <a href="#projects" className="nav-link py-2" onClick={toggleMenu}>Projects</a>
-              <a href="#contact" className="nav-link py-2" onClick={toggleMenu}>Contact</a>
+          <div className="md:hidden mt-2 p-3 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-slate-200 dark:border-slate-800 shadow-xl animate-fade-in">
+            <div className="flex flex-col space-y-1">
+              {navItems.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={closeMenu}
+                  className="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-sky-600 dark:hover:text-sky-400 transition-colors"
+                >
+                  {item.label}
+                </a>
+              ))}
             </div>
           </div>
         )}
       </div>
-    </nav>
+    </header>
   );
 };
 

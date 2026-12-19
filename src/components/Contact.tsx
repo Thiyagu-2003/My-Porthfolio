@@ -1,44 +1,45 @@
-import React, { useState } from "react";
-import { Mail, Phone, MapPin, Send } from "lucide-react";
+import React, { useState } from 'react';
+import { Mail, Phone, MapPin, Send, Github, Linkedin, CheckCircle2, AlertCircle } from 'lucide-react';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 
 const Contact: React.FC = () => {
   const headingAnimation = useScrollAnimation();
   const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    subject: "",
-    message: "",
+    name: '',
+    email: '',
+    subject: '',
+    message: '',
   });
 
   const [formErrors, setFormErrors] = useState({
-    name: "",
-    email: "",
-    message: "",
+    name: '',
+    email: '',
+    message: '',
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   const validateForm = () => {
-    const errors = { name: "", email: "", message: "" };
+    const errors = { name: '', email: '', message: '' };
     let isValid = true;
 
     if (!formData.name.trim()) {
-      errors.name = "Name is required";
+      errors.name = 'Name is required';
       isValid = false;
     }
 
     if (!formData.email.trim()) {
-      errors.email = "Email is required";
+      errors.email = 'Email is required';
       isValid = false;
     } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-      errors.email = "Email is invalid";
+      errors.email = 'Please enter a valid email address';
       isValid = false;
     }
 
     if (!formData.message.trim()) {
-      errors.message = "Message is required";
+      errors.message = 'Message is required';
       isValid = false;
     }
 
@@ -50,99 +51,126 @@ const Contact: React.FC = () => {
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
-    setFormData({ ...formData, [name]: value });
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    if (name in formErrors && formErrors[name as keyof typeof formErrors]) {
+      setFormErrors((prev) => ({ ...prev, [name]: '' }));
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitError('');
 
     if (!validateForm()) return;
 
     setIsSubmitting(true);
 
     try {
-      const response = await fetch("https://formsubmit.co/ajax/thiyaguscloud@gmail.com", {
-        method: "POST",
-        headers: { 
+      const response = await fetch('https://formsubmit.co/ajax/thiyaguscloud@gmail.com', {
+        method: 'POST',
+        headers: {
           'Content-Type': 'application/json',
-          'Accept': 'application/json'
+          Accept: 'application/json',
         },
         body: JSON.stringify({
           name: formData.name,
           email: formData.email,
           subject: formData.subject,
-          message: formData.message
+          message: formData.message,
         }),
       });
 
       if (response.ok) {
         setSubmitSuccess(true);
-        setFormData({ name: "", email: "", subject: "", message: "" });
-        setTimeout(() => setSubmitSuccess(false), 5000);
+        setFormData({ name: '', email: '', subject: '', message: '' });
+        setTimeout(() => setSubmitSuccess(false), 6000);
       } else {
-        alert("There was an error sending your message. Please try again or email directly.");
+        setSubmitError('Unable to send your message right now. Please try again or email directly.');
       }
-    } catch (error) {
-      alert("There was an error sending your message. Please try again or email directly.");
+    } catch {
+      setSubmitError('Connection failed. Please try again or reach out via email directly.');
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <section id="contact" className="py-20">
-      <div className="container mx-auto px-4">
+    <section
+      id="contact"
+      className="py-24 scroll-mt-20 bg-white dark:bg-[#0B0E14] border-t border-slate-200/70 dark:border-white/[0.06]"
+    >
+      <div className="container mx-auto px-4 max-w-6xl">
         {/* Header */}
-        <div ref={headingAnimation.ref} className={`text-center mb-16 scroll-animate ${headingAnimation.isVisible ? 'visible' : ''}`}>
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Get In Touch</h2>
-          <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            I'm actively seeking entry-level opportunities in cloud computing
-            and AWS
+        <div
+          ref={headingAnimation.ref}
+          className={`mb-14 scroll-animate ${headingAnimation.isVisible ? 'visible' : ''}`}
+        >
+          <span className="font-mono text-xs uppercase tracking-widest text-sky-600 dark:text-sky-400 font-semibold block mb-2">
+            05 // Contact
+          </span>
+          <h2 className="text-3xl md:text-4xl font-bold mb-3 text-slate-900 dark:text-white">
+            Get In Touch
+          </h2>
+          <p className="text-slate-600 dark:text-slate-400 max-w-2xl text-base sm:text-lg">
+            Actively seeking entry-level opportunities in cloud computing, AWS infrastructure, and DevOps.
           </p>
         </div>
 
         {/* Main Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 max-w-6xl mx-auto">
-
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* LEFT - Contact Info */}
-          <div className="lg:col-span-2 bg-white dark:bg-gray-900 p-6 rounded-xl shadow-md">
-            <h3 className="text-2xl font-bold mb-6">Contact Information</h3>
+          <div className="lg:col-span-5 surface-card p-6 sm:p-8">
+            <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-6">
+              Contact Information
+            </h3>
 
-            <div className="space-y-6">
+            <div className="space-y-5">
               {/* Email */}
-              <div className="flex items-start">
-                <div className="mr-4 bg-indigo-100 dark:bg-indigo-900/30 p-3 rounded-full">
-                  <Mail className="text-indigo-600 dark:text-indigo-400" />
+              <a
+                href="mailto:thiyaguscloud@gmail.com"
+                className="flex items-start gap-4 p-3 -mx-3 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group"
+              >
+                <div className="p-2.5 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20 flex-shrink-0">
+                  <Mail size={18} />
                 </div>
-                <div>
-                  <h4 className="font-medium mb-1">Email</h4>
-                  <p className="text-gray-600 dark:text-gray-300">
+                <div className="min-w-0">
+                  <p className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-0.5">
+                    Email
+                  </p>
+                  <p className="text-sm sm:text-base font-medium text-slate-900 dark:text-slate-100 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors break-all">
                     thiyaguscloud@gmail.com
                   </p>
                 </div>
-              </div>
+              </a>
 
               {/* Phone */}
-              <div className="flex items-start">
-                <div className="mr-4 bg-indigo-100 dark:bg-indigo-900/30 p-3 rounded-full">
-                  <Phone className="text-indigo-600 dark:text-indigo-400" />
+              <a
+                href="tel:+918015113607"
+                className="flex items-start gap-4 p-3 -mx-3 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group"
+              >
+                <div className="p-2.5 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20 flex-shrink-0">
+                  <Phone size={18} />
                 </div>
                 <div>
-                  <h4 className="font-medium mb-1">Phone</h4>
-                  <p className="text-gray-600 dark:text-gray-300">
+                  <p className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-0.5">
+                    Phone
+                  </p>
+                  <p className="text-sm sm:text-base font-medium text-slate-900 dark:text-slate-100 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors tabular-nums">
                     +91 8015113607
                   </p>
                 </div>
-              </div>
+              </a>
 
               {/* Location */}
-              <div className="flex items-start">
-                <div className="mr-4 bg-indigo-100 dark:bg-indigo-900/30 p-3 rounded-full">
-                  <MapPin className="text-indigo-600 dark:text-indigo-400" />
+              <div className="flex items-start gap-4 p-3 -mx-3 rounded-xl">
+                <div className="p-2.5 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20 flex-shrink-0">
+                  <MapPin size={18} />
                 </div>
                 <div>
-                  <h4 className="font-medium mb-1">Location</h4>
-                  <p className="text-gray-600 dark:text-gray-300">
+                  <p className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-0.5">
+                    Location
+                  </p>
+                  <p className="text-sm sm:text-base font-medium text-slate-900 dark:text-slate-100">
                     Chennai, India
                   </p>
                 </div>
@@ -150,62 +178,41 @@ const Contact: React.FC = () => {
             </div>
 
             {/* Social */}
-            <div className="mt-8">
-              <h4 className="font-medium mb-3">Connect with me</h4>
-              <div className="flex space-x-4">
-                {/* LinkedIn */}
+            <div className="mt-8 pt-6 border-t border-slate-200/80 dark:border-slate-800/80">
+              <p className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4">
+                Connect
+              </p>
+              <div className="flex gap-3">
                 <a
                   href="https://www.linkedin.com/in/thiyagu-s-ai"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-indigo-100 dark:bg-indigo-900/30 p-3 rounded-full text-indigo-600 dark:text-indigo-400 hover:bg-indigo-200 dark:hover:bg-indigo-900/50 transition-colors"
+                  aria-label="LinkedIn"
+                  className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-500/10 border border-slate-200/80 dark:border-slate-700/80 transition-colors"
                 >
-                  <svg
-                    width="24"
-                    height="24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                    <rect x="2" y="9" width="4" height="12"></rect>
-                    <circle cx="4" cy="4" r="2"></circle>
-                  </svg>
+                  <Linkedin size={19} />
                 </a>
 
-                {/* GitHub */}
                 <a
                   href="https://github.com/Thiyagu-2003"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-indigo-100 dark:bg-indigo-900/30 p-3 rounded-full text-indigo-600 dark:text-indigo-400 hover:bg-indigo-200 dark:hover:bg-indigo-900/50 transition-colors"
+                  aria-label="GitHub"
+                  className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-500/10 border border-slate-200/80 dark:border-slate-700/80 transition-colors"
                 >
-                  <svg
-                    width="24"
-                    height="24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
-                    <path d="M9 18c-4.51 2-5-2-7-2"></path>
-                  </svg>
+                  <Github size={19} />
                 </a>
 
-                {/* WhatsApp */}
                 <a
                   href="https://wa.me/918015113607"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-indigo-100 dark:bg-indigo-900/30 p-3 rounded-full text-indigo-600 dark:text-indigo-400 hover:bg-indigo-200 dark:hover:bg-indigo-900/50 transition-colors"
+                  aria-label="WhatsApp"
+                  className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-500/10 border border-slate-200/80 dark:border-slate-700/80 transition-colors"
                 >
                   <svg
-                    width="24"
-                    height="24"
+                    width="19"
+                    height="19"
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="2"
@@ -222,86 +229,109 @@ const Contact: React.FC = () => {
           </div>
 
           {/* RIGHT - Form */}
-          <div className="lg:col-span-3 bg-white dark:bg-gray-900 p-6 rounded-xl shadow-md">
-            <h3 className="text-2xl font-bold mb-6">Send a Message</h3>
+          <div className="lg:col-span-7 surface-card p-6 sm:p-8">
+            <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-6">
+              Send a Message
+            </h3>
 
             {submitSuccess && (
-              <div className="bg-green-100 dark:bg-green-900/20 text-green-800 dark:text-green-300 p-4 rounded-lg mb-6">
-                <p>Thanks for your message! I'll get back to you soon.</p>
+              <div className="flex items-center gap-3 bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 p-4 rounded-xl mb-6 text-sm">
+                <CheckCircle2 size={18} className="flex-shrink-0" />
+                <p>Message sent. Thank you for reaching out—I&apos;ll reply soon.</p>
               </div>
             )}
 
-            <form onSubmit={handleSubmit}>
+            {submitError && (
+              <div className="flex items-center gap-3 bg-red-500/10 border border-red-500/30 text-red-700 dark:text-red-300 p-4 rounded-xl mb-6 text-sm">
+                <AlertCircle size={18} className="flex-shrink-0" />
+                <p>{submitError}</p>
+              </div>
+            )}
+
+            <form onSubmit={handleSubmit} noValidate>
               {/* Name + Email */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
                 <div>
-                  <label className="block text-sm font-medium mb-2">
+                  <label htmlFor="contact-name" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
                     Your Name *
                   </label>
                   <input
+                    id="contact-name"
                     type="text"
                     name="name"
                     value={formData.name}
                     onChange={handleChange}
-                    className={`w-full px-4 py-3 rounded-lg border ${formErrors.name
-                        ? "border-red-500 dark:border-red-400"
-                        : "border-gray-300 dark:border-gray-700"
-                      } bg-white dark:bg-gray-800 focus:ring-2 focus:ring-indigo-500`}
+                    placeholder="Thiyagu S"
+                    className={`w-full px-4 py-3 rounded-xl border text-sm ${
+                      formErrors.name
+                        ? 'border-red-500 dark:border-red-400'
+                        : 'border-slate-200 dark:border-slate-700'
+                    } bg-slate-50/70 dark:bg-slate-800/60 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 transition-colors`}
                   />
                   {formErrors.name && (
-                    <p className="text-red-500 text-sm">{formErrors.name}</p>
+                    <p className="text-red-500 dark:text-red-400 text-xs mt-1.5">{formErrors.name}</p>
                   )}
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium mb-2">
+                  <label htmlFor="contact-email" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
                     Your Email *
                   </label>
                   <input
+                    id="contact-email"
                     type="email"
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
-                    className={`w-full px-4 py-3 rounded-lg border ${formErrors.email
-                        ? "border-red-500 dark:border-red-400"
-                        : "border-gray-300 dark:border-gray-700"
-                      } bg-white dark:bg-gray-800 focus:ring-2 focus:ring-indigo-500`}
+                    placeholder="you@example.com"
+                    className={`w-full px-4 py-3 rounded-xl border text-sm ${
+                      formErrors.email
+                        ? 'border-red-500 dark:border-red-400'
+                        : 'border-slate-200 dark:border-slate-700'
+                    } bg-slate-50/70 dark:bg-slate-800/60 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 transition-colors`}
                   />
                   {formErrors.email && (
-                    <p className="text-red-500 text-sm">{formErrors.email}</p>
+                    <p className="text-red-500 dark:text-red-400 text-xs mt-1.5">{formErrors.email}</p>
                   )}
                 </div>
               </div>
 
               {/* Subject */}
-              <div className="mb-6">
-                <label className="block text-sm font-medium mb-2">Subject</label>
+              <div className="mb-5">
+                <label htmlFor="contact-subject" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+                  Subject
+                </label>
                 <input
+                  id="contact-subject"
                   type="text"
                   name="subject"
                   value={formData.subject}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 focus:ring-2 focus:ring-indigo-500"
+                  placeholder="Cloud role inquiry or project collaboration"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/60 text-slate-900 dark:text-white placeholder:text-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 transition-colors"
                 />
               </div>
 
               {/* Message */}
               <div className="mb-6">
-                <label className="block text-sm font-medium mb-2">
+                <label htmlFor="contact-message" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
                   Your Message *
                 </label>
                 <textarea
+                  id="contact-message"
                   rows={5}
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
-                  className={`w-full px-4 py-3 rounded-lg border ${formErrors.message
-                      ? "border-red-500 dark:border-red-400"
-                      : "border-gray-300 dark:border-gray-700"
-                    } bg-white dark:bg-gray-800 focus:ring-2 focus:ring-indigo-500`}
+                  placeholder="Tell me about the role or project..."
+                  className={`w-full px-4 py-3 rounded-xl border text-sm ${
+                    formErrors.message
+                      ? 'border-red-500 dark:border-red-400'
+                      : 'border-slate-200 dark:border-slate-700'
+                  } bg-slate-50/70 dark:bg-slate-800/60 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 transition-colors`}
                 />
                 {formErrors.message && (
-                  <p className="text-red-500 text-sm">{formErrors.message}</p>
+                  <p className="text-red-500 dark:text-red-400 text-xs mt-1.5">{formErrors.message}</p>
                 )}
               </div>
 
@@ -309,14 +339,11 @@ const Contact: React.FC = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg font-medium flex items-center transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-200 text-white dark:text-slate-950 font-semibold text-sm shadow-sm transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed active:scale-[0.98]"
               >
                 {isSubmitting ? (
                   <>
-                    <svg
-                      className="animate-spin -ml-1 mr-2 h-4 w-4"
-                      viewBox="0 0 24 24"
-                    >
+                    <svg className="animate-spin h-4 w-4" viewBox="0 0 24 24" fill="none">
                       <circle
                         className="opacity-25"
                         cx="12"
@@ -324,25 +351,24 @@ const Contact: React.FC = () => {
                         r="10"
                         stroke="currentColor"
                         strokeWidth="4"
-                      ></circle>
+                      />
                       <path
                         className="opacity-75"
                         fill="currentColor"
                         d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                      ></path>
+                      />
                     </svg>
                     Sending...
                   </>
                 ) : (
                   <>
-                    <Send size={18} className="mr-2" />
+                    <Send size={16} />
                     Send Message
                   </>
                 )}
               </button>
             </form>
           </div>
-
         </div>
       </div>
     </section>

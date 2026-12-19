@@ -2,47 +2,58 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Custom styles */
-html {
-  scroll-behavior: smooth;
-  -webkit-tap-highlight-color: transparent;
-}
-
-body {
-  @apply text-gray-800 dark:text-gray-100 antialiased;
-}
-
-.nav-link {
-  @apply font-medium text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors;
-}
-
-/* Container responsive padding */
-.container {
-  @apply px-4 sm:px-6 lg:px-8;
-}
-
-/* Responsive text sizing */
-h1 {
-  @apply text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-bold tracking-tight;
-}
-
-h2 {
-  @apply text-2xl sm:text-3xl md:text-4xl font-heading font-semibold tracking-tight;
-}
-
-h3 {
-  @apply text-xl sm:text-2xl md:text-3xl font-heading font-semibold tracking-tight;
-}
-
-h4, h5, h6 {
-  @apply font-heading font-medium;
-}
-
-/* Touch device optimizations */
-@media (hover: none) {
-  .hover\:scale-105:hover {
-    transform: none;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
   }
+
+  body {
+    @apply bg-slate-50 text-slate-900 dark:bg-[#07090E] dark:text-slate-100 antialiased selection:bg-sky-500/20 selection:text-sky-700 dark:selection:text-sky-300;
+  }
+
+  h1 {
+    @apply text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-bold tracking-tight text-balance;
+  }
+
+  h2 {
+    @apply text-2xl sm:text-3xl md:text-4xl font-heading font-bold tracking-tight text-balance;
+  }
+
+  h3 {
+    @apply text-xl sm:text-2xl font-heading font-semibold tracking-tight;
+  }
+
+  h4, h5, h6 {
+    @apply font-heading font-semibold tracking-tight;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-sky-500;
+  }
+}
+
+/* Navigation link */
+.nav-link {
+  @apply text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 transition-colors duration-200;
+}
+
+/* Subtle architectural grid background */
+.bg-grid-pattern {
+  background-image: linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.dark .bg-grid-pattern {
+  background-image: linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+}
+
+/* Modern surface card utility */
+.surface-card {
+  @apply bg-white/90 dark:bg-[#111622]/90 backdrop-blur-md border border-slate-200/80 dark:border-white/[0.08] rounded-2xl shadow-sm shadow-slate-900/5 dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06),0_12px_32px_-8px_rgba(0,0,0,0.55)];
 }
 
 /* Better mobile scrolling */
@@ -50,30 +61,15 @@ h4, h5, h6 {
   -webkit-overflow-scrolling: touch;
 }
 
-/* Prevent text size adjustment on orientation change */
-html {
-  -webkit-text-size-adjust: 100%;
-}
-/* Custom animations for Skills section */
+/* Keyframes */
 @keyframes fade-in-up {
   from {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateY(20px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes slide-in-right {
-  from {
-    opacity: 0;
-    transform: translateX(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
   }
 }
 
@@ -86,41 +82,25 @@ html {
   }
 }
 
-/* Enhanced Hero Section Animations */
-@keyframes slide-up-fade {
-  from {
-    opacity: 0;
-    transform: translateY(40px);
-  }
-  to {
+@keyframes blink {
+  0%, 50% {
     opacity: 1;
-    transform: translateY(0);
+  }
+  51%, 100% {
+    opacity: 0;
   }
 }
 
-@keyframes zoom-in-glow {
-  from {
-    opacity: 0;
-    transform: scale(0.8);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes pulse-glow {
+@keyframes float-gentle {
   0%, 100% {
-    opacity: 0.3;
-    transform: scale(1);
+    transform: translateY(0px);
   }
   50% {
-    opacity: 0.6;
-    transform: scale(1.05);
+    transform: translateY(-6px);
   }
 }
 
-@keyframes gradient-shift {
+@keyframes text-shimmer {
   0% {
     background-position: 0% 50%;
   }
@@ -132,134 +112,47 @@ html {
   }
 }
 
-@keyframes float-slow {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-20px) rotate(5deg);
-  }
-}
-
-@keyframes float-medium {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-15px) rotate(-3deg);
-  }
-}
-
-@keyframes float-fast {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-25px) rotate(8deg);
-  }
-}
-
-@keyframes blink {
-  0%, 50% {
-    opacity: 1;
-  }
-  51%, 100% {
-    opacity: 0;
-  }
-}
-
-@keyframes scroll-indicator {
+@keyframes letter-pop {
   0% {
-    transform: translateY(0);
     opacity: 0;
-  }
-  50% {
-    opacity: 1;
+    transform: translateY(10px) scale(0.9);
   }
   100% {
-    transform: translateY(12px);
-    opacity: 0;
-  }
-}
-
-@keyframes bounce-gentle {
-  0%, 20%, 53%, 80%, 100% {
-    transform: translateY(0);
-  }
-  40%, 43% {
-    transform: translateY(-8px);
-  }
-  70% {
-    transform: translateY(-4px);
-  }
-  90% {
-    transform: translateY(-2px);
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
 
 .animate-fade-in-up {
-  animation: fade-in-up 0.8s ease-out;
-}
-
-.animate-slide-in-right {
-  animation: slide-in-right 0.6s ease-out;
+  animation: fade-in-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .animate-fade-in {
-  animation: fade-in 0.5s ease-out;
-}
-
-.animate-slide-up-fade {
-  animation: slide-up-fade 0.8s ease-out;
-}
-
-.animate-zoom-in-glow {
-  animation: zoom-in-glow 1s ease-out;
-}
-
-.animate-pulse-glow {
-  animation: pulse-glow 2s ease-in-out infinite;
-}
-
-.animate-gradient-shift {
-  background-size: 200% 200%;
-  animation: gradient-shift 8s ease infinite;
-}
-
-.animate-float-slow {
-  animation: float-slow 6s ease-in-out infinite;
-}
-
-.animate-float-medium {
-  animation: float-medium 4s ease-in-out infinite;
-}
-
-.animate-float-fast {
-  animation: float-fast 3s ease-in-out infinite;
+  animation: fade-in 0.5s ease-out both;
 }
 
 .animate-blink {
   animation: blink 1s infinite;
 }
 
-.animate-scroll-indicator {
-  animation: scroll-indicator 2s infinite;
+.animate-float-gentle {
+  animation: float-gentle 5s ease-in-out infinite;
 }
 
-.animate-bounce-gentle {
-  animation: bounce-gentle 2s infinite;
+.animate-text-shimmer {
+  background-size: 200% auto;
+  animation: text-shimmer 4s ease-in-out infinite;
 }
 
-/* Smooth transitions for all interactive elements */
-* {
-  transition-property: transform, opacity, background-color, border-color, color, box-shadow;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+.animate-letter-pop {
+  animation: letter-pop 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
+
 /* Scroll Animation Styles */
 .scroll-animate {
   opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  transform: translateY(24px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
 
@@ -268,27 +161,10 @@ html {
   transform: translateY(0);
 }
 
-.scroll-animate-delay-100 {
-  transition-delay: 0.1s;
-}
-
-.scroll-animate-delay-200 {
-  transition-delay: 0.2s;
-}
-
-.scroll-animate-delay-300 {
-  transition-delay: 0.3s;
-}
-
-.scroll-animate-delay-400 {
-  transition-delay: 0.4s;
-}
-
-/* Horizontal Scroll Animations */
 .scroll-animate-left {
   opacity: 0;
-  transform: translateX(-50px);
-  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  transform: translateX(-28px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
 
@@ -299,8 +175,8 @@ html {
 
 .scroll-animate-right {
   opacity: 0;
-  transform: translateX(50px);
-  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  transform: translateX(28px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
 

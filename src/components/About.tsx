@@ -65,83 +65,85 @@ const About: React.FC = () => {
             }`}
           >
             {/* Profile & Resume Bento Card */}
-            <div className="surface-card p-6 sm:p-8 flex flex-col items-center text-center">
-              <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden mb-5 border border-slate-200 dark:border-slate-700 shadow-md">
+            <div className="surface-card overflow-hidden group flex flex-col">
+              <div className="relative w-full aspect-[11/10] sm:aspect-[4/3] lg:aspect-auto lg:h-[340px] overflow-hidden bg-slate-200 dark:bg-slate-800 border-b border-slate-200/80 dark:border-white/[0.08]">
                 <img
                   src="/Thiyagu2.png"
                   alt="Thiyagu S - AWS Cloud Practitioner"
-                  className="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-105"
+                  className="w-full h-full object-cover object-[50%_14%] transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
 
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-1">
-                Thiyagu S
-              </h3>
-              <p className="font-mono text-xs uppercase tracking-wider text-sky-600 dark:text-sky-400 font-medium mb-5">
-                DevOps Engineer • AWS Certified
-              </p>
-
-              {/* Social Icons */}
-              <div className="flex justify-center gap-3 mb-6">
-                <a
-                  href="https://github.com/Thiyagu-2003"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="GitHub Profile"
-                  className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-500/10 border border-slate-200/80 dark:border-slate-700/80 transition-all duration-200"
-                >
-                  <Github size={19} />
-                </a>
-
-                <a
-                  href="https://www.linkedin.com/in/thiyagu-s-ai"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn Profile"
-                  className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-500/10 border border-slate-200/80 dark:border-slate-700/80 transition-all duration-200"
-                >
-                  <Linkedin size={19} />
-                </a>
-
-                <a
-                  href="https://wa.me/918015113607"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="WhatsApp"
-                  className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-500/10 border border-slate-200/80 dark:border-slate-700/80 transition-all duration-200"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="19"
-                    height="19"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                  >
-                    <path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.945C.16 5.3 5.36.107 12.02.107c3.181 0 6.167 1.24 8.413 3.488a11.82 11.82 0 0 1 3.497 8.414c-.003 6.658-5.197 11.854-11.861 11.854a11.9 11.9 0 0 1-5.93-1.586L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.593 5.448.003 9.89-4.431 9.894-9.877.003-5.462-4.415-9.89-9.881-9.894-5.452-.003-9.89 4.428-9.894 9.881a9.82 9.82 0 0 0 1.588 5.396l-.999 3.648 3.9-.747zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.149-.173.198-.297.297-.495.099-.198.05-.372-.025-.521-.075-.149-.669-1.611-.916-2.209-.242-.579-.487-.5-.669-.51-.173-.008-.372-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.693.626.711.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z" />
-                  </svg>
-                </a>
-
-                <a
-                  href="mailto:thiyaguscloud@gmail.com"
-                  aria-label="Send Email"
-                  className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-500/10 border border-slate-200/80 dark:border-slate-700/80 transition-all duration-200"
-                >
-                  <Mail size={19} />
-                </a>
-              </div>
-
-              <div className="w-full pt-5 border-t border-slate-200/80 dark:border-slate-800/80">
-                <a
-                  href="/resume.pdf"
-                  download="Thiyagu_S_Resume.pdf"
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-200 text-white dark:text-slate-950 font-semibold text-sm shadow-sm transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98]"
-                >
-                  <Download size={16} />
-                  Download Resume
-                </a>
-                <p className="font-mono text-[11px] text-slate-500 dark:text-slate-400 mt-2.5">
-                  PDF • Updated Feb 2026
+              <div className="p-6 sm:p-8 pt-3 sm:pt-4 flex flex-col items-center text-center">
+                <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-1">
+                  Thiyagu S
+                </h3>
+                <p className="font-mono text-xs uppercase tracking-wider text-sky-600 dark:text-sky-400 font-medium mb-5">
+                  DevOps Engineer • AWS Certified
                 </p>
+
+                {/* Social Icons */}
+                <div className="flex justify-center gap-3 mb-6">
+                  <a
+                    href="https://github.com/Thiyagu-2003"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub Profile"
+                    className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-500/10 border border-slate-200/80 dark:border-slate-700/80 transition-all duration-200"
+                  >
+                    <Github size={19} />
+                  </a>
+
+                  <a
+                    href="https://www.linkedin.com/in/thiyagu-s-ai"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn Profile"
+                    className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-500/10 border border-slate-200/80 dark:border-slate-700/80 transition-all duration-200"
+                  >
+                    <Linkedin size={19} />
+                  </a>
+
+                  <a
+                    href="https://wa.me/918015113607"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="WhatsApp"
+                    className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-500/10 border border-slate-200/80 dark:border-slate-700/80 transition-all duration-200"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="19"
+                      height="19"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                    >
+                      <path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.945C.16 5.3 5.36.107 12.02.107c3.181 0 6.167 1.24 8.413 3.488a11.82 11.82 0 0 1 3.497 8.414c-.003 6.658-5.197 11.854-11.861 11.854a11.9 11.9 0 0 1-5.93-1.586L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.593 5.448.003 9.89-4.431 9.894-9.877.003-5.462-4.415-9.89-9.881-9.894-5.452-.003-9.89 4.428-9.894 9.881a9.82 9.82 0 0 0 1.588 5.396l-.999 3.648 3.9-.747zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.149-.173.198-.297.297-.495.099-.198.05-.372-.025-.521-.075-.149-.669-1.611-.916-2.209-.242-.579-.487-.5-.669-.51-.173-.008-.372-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.693.626.711.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z" />
+                    </svg>
+                  </a>
+
+                  <a
+                    href="mailto:thiyaguscloud@gmail.com"
+                    aria-label="Send Email"
+                    className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-500/10 border border-slate-200/80 dark:border-slate-700/80 transition-all duration-200"
+                  >
+                    <Mail size={19} />
+                  </a>
+                </div>
+
+                <div className="w-full pt-5 border-t border-slate-200/80 dark:border-slate-800/80">
+                  <a
+                    href="/resume.pdf"
+                    download="Thiyagu_S_Resume.pdf"
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-200 text-white dark:text-slate-950 font-semibold text-sm shadow-sm transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98]"
+                  >
+                    <Download size={16} />
+                    Download Resume
+                  </a>
+                  <p className="font-mono text-[11px] text-slate-500 dark:text-slate-400 mt-2.5">
+                    PDF • Updated Feb 2026
+                  </p>
+                </div>
               </div>
             </div>
 

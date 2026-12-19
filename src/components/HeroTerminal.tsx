@@ -278,11 +278,15 @@ const HeroTerminal: React.FC = () => {
         >
           <span className="text-emerald-600 dark:text-emerald-400 font-semibold flex-shrink-0">$</span>
           <div className="relative flex-1 min-w-0">
-            {/* Ghost suggestion behind input */}
+            {/* Ghost suggestion behind input (tappable on mobile) */}
             {suggestion && (
               <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 flex items-center text-xs text-slate-400/70 dark:text-slate-500/70 whitespace-pre overflow-hidden"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setInput(suggestion);
+                  inputRef.current?.focus();
+                }}
+                className="absolute inset-0 flex items-center text-xs text-slate-400/70 dark:text-slate-500/70 whitespace-pre overflow-hidden cursor-pointer"
               >
                 <span className="invisible">{input}</span>
                 <span>{suggestion.slice(input.length)}</span>
@@ -294,31 +298,50 @@ const HeroTerminal: React.FC = () => {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKeyDown}
-              placeholder="type ls, help, cd projects (Tab to autocomplete)"
+              placeholder="type ls, help, cd projects..."
               aria-label="Interactive Linux terminal command"
               spellCheck={false}
               autoComplete="off"
+              autoCapitalize="none"
               className="relative z-10 w-full bg-transparent text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none text-xs"
             />
           </div>
           {suggestion && (
-            <span className="hidden sm:inline-block text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/[0.06] text-slate-500 dark:text-slate-400 border border-slate-200/80 dark:border-white/[0.08]">
-              Tab
-            </span>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setInput(suggestion);
+                inputRef.current?.focus();
+              }}
+              aria-label={`Autocomplete ${suggestion}`}
+              className="flex-shrink-0 text-[10px] font-semibold px-2 py-0.5 rounded bg-sky-500/15 hover:bg-sky-500/25 text-sky-700 dark:text-sky-300 border border-sky-500/30 active:scale-95 transition-all"
+            >
+              Tab ↹
+            </button>
           )}
         </form>
 
-        {/* Quick Command Pills */}
+        {/* Quick Command Pills (dynamically shows matching autocomplete suggestions when typing) */}
         <div className="flex flex-wrap gap-1.5 pt-2.5">
-          {QUICK_COMMANDS.map((cmd) => (
+          {(matches.length > 0 ? matches.slice(0, 5) : QUICK_COMMANDS).map((cmd) => (
             <button
               key={cmd}
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
-                runCommand(cmd);
+                if (matches.length > 0) {
+                  setInput(cmd);
+                  inputRef.current?.focus();
+                } else {
+                  runCommand(cmd);
+                }
               }}
-              className="px-2 py-0.5 rounded-md text-[10px] bg-slate-100 dark:bg-white/[0.05] hover:bg-sky-500/15 text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 border border-slate-200/80 dark:border-white/[0.08] transition-colors"
+              className={`px-2 py-0.5 rounded-md text-[10px] border transition-colors active:scale-95 ${
+                matches.length > 0
+                  ? 'bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/25 hover:bg-sky-500/20'
+                  : 'bg-slate-100 dark:bg-white/[0.05] hover:bg-sky-500/15 text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 border-slate-200/80 dark:border-white/[0.08]'
+              }`}
             >
               {cmd}
             </button>

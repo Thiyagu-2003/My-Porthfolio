@@ -1,19 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Cloud, Terminal, Server, Layers } from 'lucide-react';
+import HeroTerminal from './HeroTerminal';
 
 const ROLES = ['AWS Cloud Practitioner', 'DevOps Engineer'];
-
-interface TerminalLine {
-  cmd: string;
-  out: string;
-  accent?: 'sky' | 'amber' | 'emerald' | 'slate';
-}
-
-const DEFAULT_LINES: TerminalLine[] = [
-  { cmd: 'role', out: 'DevOps & AWS Cloud Engineer', accent: 'slate' },
-  { cmd: 'certs', out: 'AWS CCP • Linux (LFS101)', accent: 'amber' },
-  { cmd: 'stack', out: 'EC2 · S3 · VPC · Terraform · Python', accent: 'sky' },
-];
 
 const Hero: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -26,10 +15,6 @@ const Hero: React.FC = () => {
 
   // 3D tilt state
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
-
-  // Interactive terminal state
-  const [terminalLines, setTerminalLines] = useState<TerminalLine[]>(DEFAULT_LINES);
-  const [cmdInput, setCmdInput] = useState('');
 
   useEffect(() => {
     const currentRole = ROLES[roleIndex];
@@ -185,80 +170,6 @@ const Hero: React.FC = () => {
     setTilt({ x: 0, y: 0 });
   };
 
-  const runCommand = (rawCmd: string) => {
-    const cmd = rawCmd.trim().toLowerCase();
-    if (!cmd) return;
-
-    if (cmd === 'clear' || cmd === 'reset') {
-      setTerminalLines(DEFAULT_LINES);
-      return;
-    }
-
-    let response: TerminalLine;
-    switch (cmd) {
-      case 'help':
-        response = {
-          cmd,
-          out: 'cmds: whoami, certs, skills, projects, contact, clear',
-          accent: 'sky',
-        };
-        break;
-      case 'whoami':
-        response = {
-          cmd,
-          out: 'Thiyagu S • DevOps Engineer @ Unipro Tech',
-          accent: 'emerald',
-        };
-        break;
-      case 'certs':
-        response = {
-          cmd,
-          out: 'AWS Cloud Practitioner • AWS re/Start • LFS101',
-          accent: 'amber',
-        };
-        break;
-      case 'skills':
-        response = { cmd, out: 'Navigating to #skills...', accent: 'sky' };
-        document.getElementById('skills')?.scrollIntoView({ behavior: 'smooth' });
-        break;
-      case 'projects':
-        response = { cmd, out: 'Navigating to #projects...', accent: 'sky' };
-        document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
-        break;
-      case 'contact':
-        response = { cmd, out: 'Navigating to #contact...', accent: 'emerald' };
-        document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-        break;
-      default:
-        response = {
-          cmd,
-          out: `unknown cmd "${cmd}" — type "help"`,
-          accent: 'slate',
-        };
-    }
-
-    setTerminalLines((prev) => [...prev.slice(-2), response]);
-  };
-
-  const handleTerminalSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    runCommand(cmdInput);
-    setCmdInput('');
-  };
-
-  const accentTextClass = (accent?: TerminalLine['accent']) => {
-    switch (accent) {
-      case 'amber':
-        return 'text-amber-600 dark:text-amber-400 font-medium';
-      case 'emerald':
-        return 'text-emerald-600 dark:text-emerald-400 font-medium';
-      case 'sky':
-        return 'text-sky-600 dark:text-sky-400 font-medium';
-      default:
-        return 'text-slate-900 dark:text-slate-100 font-medium';
-    }
-  };
-
   return (
     <section
       id="home"
@@ -370,65 +281,7 @@ const Hero: React.FC = () => {
             />
 
             {/* Main 3D Terminal Window */}
-            <div
-              className="relative rounded-2xl overflow-hidden border border-slate-200/90 dark:border-white/[0.12] bg-white/90 dark:bg-[#0D121D]/90 backdrop-blur-xl shadow-[0_24px_48px_-12px_rgba(15,23,42,0.18)] dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_24px_48px_-12px_rgba(0,0,0,0.8)]"
-              style={{ transform: 'translateZ(24px)' }}
-            >
-              {/* Terminal Top Bar */}
-              <div className="flex items-center justify-between px-4 py-2.5 border-b border-slate-200/80 dark:border-white/[0.08] bg-slate-100/70 dark:bg-white/[0.03]">
-                <div className="flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-rose-400/90" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-amber-400/90" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/90" />
-                </div>
-                <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
-                  thiyagu@aws-cloud:~
-                </span>
-                <span className="inline-flex items-center gap-1 font-mono text-[10px] text-emerald-600 dark:text-emerald-400">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  online
-                </span>
-              </div>
-
-              {/* Terminal Body */}
-              <div className="p-4 sm:p-5 font-mono text-xs sm:text-[13px] space-y-2 leading-relaxed">
-                {terminalLines.map((line, idx) => (
-                  <div key={idx} className="flex items-center gap-2 min-w-0">
-                    <span className="text-sky-600 dark:text-sky-400 font-semibold flex-shrink-0">$</span>
-                    <span className="text-slate-500 dark:text-slate-400 flex-shrink-0">{line.cmd}</span>
-                    <span className="text-slate-400 dark:text-slate-500 flex-shrink-0">→</span>
-                    <span className={`truncate ${accentTextClass(line.accent)}`}>{line.out}</span>
-                  </div>
-                ))}
-
-                {/* Interactive Prompt */}
-                <form onSubmit={handleTerminalSubmit} className="flex items-center gap-2 pt-1.5 border-t border-slate-200/60 dark:border-white/[0.06]">
-                  <span className="text-emerald-600 dark:text-emerald-400 font-semibold">$</span>
-                  <input
-                    type="text"
-                    value={cmdInput}
-                    onChange={(e) => setCmdInput(e.target.value)}
-                    placeholder="type help, whoami, projects..."
-                    aria-label="Interactive hero terminal command"
-                    className="w-full bg-transparent text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none text-xs"
-                  />
-                </form>
-
-                {/* Quick Command Pills */}
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {['whoami', 'certs', 'projects', 'contact'].map((cmd) => (
-                    <button
-                      key={cmd}
-                      type="button"
-                      onClick={() => runCommand(cmd)}
-                      className="px-2 py-0.5 rounded-md text-[10px] bg-slate-100 dark:bg-white/[0.05] hover:bg-sky-500/15 text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 border border-slate-200/80 dark:border-white/[0.08] transition-colors"
-                    >
-                      {cmd}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
+            <HeroTerminal />
           </div>
         </div>
 

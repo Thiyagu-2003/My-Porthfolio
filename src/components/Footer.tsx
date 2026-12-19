@@ -21,7 +21,7 @@ const Footer: React.FC = () => {
             </a>
 
             <p className="text-sm text-slate-600 dark:text-slate-400 mb-5 max-w-md leading-relaxed">
-              Fresh graduate focused on AWS cloud infrastructure, Linux administration, and automation.
+              DevOps Engineer &amp; AWS Certified Cloud Practitioner focused on CI/CD automation, Windows &amp; Linux servers, and cloud infrastructure.
             </p>
 
             <div className="flex items-center gap-3">

@@ -124,14 +124,14 @@ const Skills: React.FC = () => {
       items: ['AWS', 'EC2', 'S3', 'RDS', 'Lambda', 'VPC'],
     },
     {
-      title: 'Development & IaC',
+      title: 'Development & CI/CD',
       icon: <Code className="w-5 h-5 text-sky-600 dark:text-sky-400" />,
-      items: ['Terraform', 'Python', 'PuTTY', 'AWS CLI'],
+      items: ['Jenkins', 'Terraform', 'Python', 'PowerShell', 'AWS CLI'],
     },
     {
-      title: 'Systems & Monitoring',
+      title: 'Systems & Servers',
       icon: <Database className="w-5 h-5 text-sky-600 dark:text-sky-400" />,
-      items: ['Linux', 'MySQL', 'CloudWatch', 'Route 53'],
+      items: ['Windows Server', 'IIS', 'Linux', 'MySQL', 'CloudWatch'],
     },
   ];
 

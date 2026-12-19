@@ -22,7 +22,7 @@ const About: React.FC = () => {
       logo: '/unipro-logo.png',
       logoBg: 'bg-white p-1.5',
       description:
-        'Working on CI/CD automation, cloud infrastructure provisioning, containerization, and system monitoring to support reliable application deployments.',
+        'Managing Windows Server environments, configuring and maintaining IIS (Internet Information Services) web hosting, building and automating CI/CD pipelines with Jenkins, and supporting cloud infrastructure provisioning and system monitoring for reliable application deployments.',
     },
     {
       title: 'Cloud Engineer',
@@ -52,7 +52,7 @@ const About: React.FC = () => {
             About Me
           </h2>
           <p className="text-slate-600 dark:text-slate-400 max-w-2xl text-base sm:text-lg">
-            Passionate AWS Cloud Practitioner focused on building reliable, automated cloud infrastructure.
+            DevOps Engineer &amp; AWS Certified Cloud Practitioner building reliable, automated cloud infrastructure.
           </p>
         </div>
 
@@ -78,7 +78,7 @@ const About: React.FC = () => {
                 Thiyagu S
               </h3>
               <p className="font-mono text-xs uppercase tracking-wider text-sky-600 dark:text-sky-400 font-medium mb-5">
-                AWS Cloud Practitioner
+                DevOps Engineer • AWS Certified
               </p>
 
               {/* Social Icons */}
@@ -181,10 +181,10 @@ const About: React.FC = () => {
               </h3>
               <div className="space-y-4 text-slate-600 dark:text-slate-300 leading-relaxed max-w-[65ch]">
                 <p>
-                  I&apos;m a fresh graduate with hands-on experience in AWS through academic work, labs, and internships. I&apos;ve built cloud-based environments, deployed applications, and worked with core AWS services including EC2, IAM, VPC, Lambda, RDS, and S3.
+                  I&apos;m a DevOps Engineer at Unipro Tech Solutions and an AWS Certified Cloud Practitioner with hands-on experience in cloud infrastructure, Linux administration, and automation. Across my full-time role and AWS re/Start internship, I&apos;ve provisioned and managed environments using EC2, S3, VPC, IAM, RDS, and Lambda.
                 </p>
                 <p>
-                  I&apos;m targeting entry-level cloud roles where I can contribute to production AWS infrastructure, automate operational workflows, and grow into a cloud engineer through practical exposure.
+                  I focus on automating deployments with Jenkins CI/CD pipelines, managing Windows Server and IIS environments, and maintaining secure, observable cloud systems using Terraform, Python, PowerShell, and Linux.
                 </p>
               </div>
             </div>

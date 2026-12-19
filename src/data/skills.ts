@@ -39,10 +39,10 @@ export const skills: SkillCategory[] = [
   {
     title: "Infrastructure Tools",
     items: [
+      { name: "Jenkins", image: "/asset/jenkins.svg" },
       { name: "Terraform", image: "/asset/Terraform.png" },
-      { name: "PuTTY", image: "/asset/PuTTY.png" },
-      { name: "WinSCP", image: "/asset/winscp.png" },
-      { name: "AWS CLI", image: "/asset/Command Line Interface.png" }
+      { name: "AWS CLI", image: "/asset/Command Line Interface.png" },
+      { name: "PuTTY & WinSCP", image: "/asset/PuTTY.png" }
     ]
   },
   {
@@ -59,8 +59,8 @@ export const skills: SkillCategory[] = [
     items: [
       { name: "Linux", image: "/asset/Linux.png" },
       { name: "Windows Server", image: "/asset/windows.png" },
-      { name: "MySQL", image: "/asset/mysql.png" }, // reused RDS as DB icon
-      { name: "PostgreSQL", image: "/asset/postgresql.png" } // same if you don’t have a separate logo
+      { name: "IIS Web Server", image: "/asset/iis.svg" },
+      { name: "MySQL / PostgreSQL", image: "/asset/mysql.png" }
     ]
   }
 ];

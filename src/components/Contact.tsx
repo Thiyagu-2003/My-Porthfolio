@@ -112,7 +112,7 @@ const Contact: React.FC = () => {
             Get In Touch
           </h2>
           <p className="text-slate-600 dark:text-slate-400 max-w-2xl text-base sm:text-lg">
-            Actively seeking entry-level opportunities in cloud computing, AWS infrastructure, and DevOps.
+            Open to DevOps, Cloud Engineering, and AWS infrastructure collaborations and opportunities.
           </p>
         </div>
 

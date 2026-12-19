@@ -50,3 +50,50 @@ export const useScrollAnimation = (options: UseScrollAnimationOptions = {}) => {
 
     return { ref: elementRef, isVisible };
 };
+
+export const useTimelineProgress = () => {
+    const containerRef = useRef<HTMLDivElement>(null);
+    const [progress, setProgress] = useState(0);
+
+    useEffect(() => {
+        const element = containerRef.current;
+        if (!element) return;
+
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReducedMotion) {
+            setProgress(1);
+            return;
+        }
+
+        let rafId: number | null = null;
+
+        const updateProgress = () => {
+            rafId = null;
+            const rect = element.getBoundingClientRect();
+            const startY = window.innerHeight * 0.85;
+            const raw = (startY - rect.top) / Math.max(rect.height, 1);
+            const clamped = Math.min(1, Math.max(0, raw));
+            setProgress((prev) => (Math.abs(clamped - prev) > 0.002 ? clamped : prev));
+        };
+
+        const handleScroll = () => {
+            if (rafId === null) {
+                rafId = window.requestAnimationFrame(updateProgress);
+            }
+        };
+
+        updateProgress();
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        window.addEventListener('resize', handleScroll, { passive: true });
+
+        return () => {
+            window.removeEventListener('scroll', handleScroll);
+            window.removeEventListener('resize', handleScroll);
+            if (rafId !== null) {
+                window.cancelAnimationFrame(rafId);
+            }
+        };
+    }, []);
+
+    return { ref: containerRef, progress };
+};

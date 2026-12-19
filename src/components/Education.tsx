@@ -1,11 +1,12 @@
 import React from 'react';
 import { ExternalLink, Award } from 'lucide-react';
-import { useScrollAnimation } from '../hooks/useScrollAnimation';
+import { useScrollAnimation, useTimelineProgress } from '../hooks/useScrollAnimation';
 
 const Education: React.FC = () => {
   const headingAnimation = useScrollAnimation();
   const leftColumnAnimation = useScrollAnimation();
   const rightColumnAnimation = useScrollAnimation();
+  const educationTimeline = useTimelineProgress();
 
   const education = [
     {
@@ -92,13 +93,32 @@ const Education: React.FC = () => {
                 Academic &amp; Training
               </h3>
 
-              <div className="space-y-8">
-                {education.map((edu, index) => (
-                  <div
-                    key={index}
-                    className="relative pl-6 border-l-2 border-slate-200 dark:border-slate-800 pb-2 last:pb-0"
-                  >
-                    <span className="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-sky-500 ring-4 ring-white dark:ring-slate-900" />
+              <div ref={educationTimeline.ref} className="relative pl-7 space-y-6">
+                <span
+                  aria-hidden="true"
+                  className="absolute left-[5px] top-4 bottom-4 w-0.5 rounded-full bg-slate-200 dark:bg-slate-800"
+                />
+                <span
+                  aria-hidden="true"
+                  style={{ transform: `scaleY(${educationTimeline.progress})` }}
+                  className="timeline-track absolute left-[5px] top-4 bottom-4 w-0.5 rounded-full bg-gradient-to-b from-sky-500 via-sky-400 to-cyan-400"
+                />
+                {education.map((edu, index) => {
+                  const isActiveNode = educationTimeline.progress >= (index === 0 ? 0.05 : 0.45);
+                  return (
+                    <div
+                      key={index}
+                      style={{ transitionDelay: `${150 + index * 140}ms` }}
+                      className="timeline-tile group relative rounded-xl p-3.5 border border-transparent hover:border-slate-200/80 dark:hover:border-white/[0.08] hover:bg-slate-50/70 dark:hover:bg-white/[0.025]"
+                    >
+                      <span
+                        style={{ transitionDelay: `${180 + index * 140}ms` }}
+                        className={`timeline-dot absolute -left-7 top-5 w-3 h-3 rounded-full ring-4 ring-white dark:ring-[#111622] transition-all duration-300 group-hover:scale-125 ${
+                          isActiveNode
+                            ? 'bg-sky-500 shadow-[0_0_10px_rgba(14,165,233,0.6)]'
+                            : 'bg-slate-300 dark:bg-slate-700'
+                        }`}
+                      />
 
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
                       <h4 className="text-lg font-bold text-slate-900 dark:text-white">
@@ -134,8 +154,9 @@ const Education: React.FC = () => {
                         </li>
                       ))}
                     </ul>
-                  </div>
-                ))}
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>

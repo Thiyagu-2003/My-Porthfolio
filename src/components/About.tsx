@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
 import { Github, Linkedin, Mail, Download, ExternalLink, MapPin, Award, Briefcase, GraduationCap, ChevronDown } from 'lucide-react';
-import { useScrollAnimation } from '../hooks/useScrollAnimation';
+import { useScrollAnimation, useTimelineProgress } from '../hooks/useScrollAnimation';
 
 const About: React.FC = () => {
   const headingAnimation = useScrollAnimation();
   const leftColumnAnimation = useScrollAnimation();
   const rightColumnAnimation = useScrollAnimation({ threshold: 0.1 });
+  const experienceTimeline = useTimelineProgress();
   const [expandedJobs, setExpandedJobs] = useState<Record<number, boolean>>({ 0: true });
 
   const toggleJobSummary = (index: number) => {
@@ -227,14 +228,38 @@ const About: React.FC = () => {
                 </h3>
               </div>
 
-              <div className="space-y-7">
-                {experience.map((job, index) => (
-                  <div key={index} className="relative pl-6 border-l-2 border-slate-200 dark:border-slate-800">
-                    <span
-                      className={`absolute -left-[7px] top-1.5 w-3 h-3 rounded-full ring-4 ring-white dark:ring-[#111622] ${
-                        job.isCurrent ? 'bg-emerald-500' : 'bg-sky-500'
-                      }`}
-                    />
+              <div ref={experienceTimeline.ref} className="relative pl-7 space-y-6">
+                <span
+                  aria-hidden="true"
+                  className="absolute left-[5px] top-4 bottom-4 w-0.5 rounded-full bg-slate-200 dark:bg-slate-800"
+                />
+                <span
+                  aria-hidden="true"
+                  style={{ transform: `scaleY(${experienceTimeline.progress})` }}
+                  className="timeline-track absolute left-[5px] top-4 bottom-4 w-0.5 rounded-full bg-gradient-to-b from-emerald-500 via-sky-500 to-cyan-400"
+                />
+                {experience.map((job, index) => {
+                  const isActiveNode = experienceTimeline.progress >= (index === 0 ? 0.05 : 0.45);
+                  return (
+                    <div
+                      key={index}
+                      style={{ transitionDelay: `${150 + index * 140}ms` }}
+                      className="timeline-tile group relative rounded-xl p-3.5 border border-transparent hover:border-slate-200/80 dark:hover:border-white/[0.08] hover:bg-slate-50/70 dark:hover:bg-white/[0.025]"
+                    >
+                      <span
+                        style={{ transitionDelay: `${180 + index * 140}ms` }}
+                        className={`timeline-dot absolute -left-7 top-5 w-3 h-3 rounded-full ring-4 ring-white dark:ring-[#111622] transition-all duration-300 group-hover:scale-125 ${
+                          isActiveNode
+                            ? job.isCurrent
+                              ? 'bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.65)]'
+                              : 'bg-sky-500 shadow-[0_0_10px_rgba(14,165,233,0.6)]'
+                            : 'bg-slate-300 dark:bg-slate-700'
+                        }`}
+                      >
+                        {job.isCurrent && isActiveNode && (
+                          <span className="absolute -inset-1 rounded-full bg-emerald-500/40 animate-ping" />
+                        )}
+                      </span>
                     <div className="flex items-start gap-3.5">
                       <div
                         className={`w-11 h-11 rounded-xl overflow-hidden border border-slate-200/80 dark:border-white/[0.1] shadow-sm flex-shrink-0 flex items-center justify-center ${job.logoBg}`}
@@ -295,8 +320,9 @@ const About: React.FC = () => {
                         )}
                       </div>
                     )}
-                  </div>
-                ))}
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>

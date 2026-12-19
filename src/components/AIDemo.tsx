@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Play, Pause, RotateCw } from 'lucide-react';
+import React, { useState } from 'react';
+import { RotateCw } from 'lucide-react';
 
 const AIDemo: React.FC = () => {
   const [activeDemo, setActiveDemo] = useState<'chat' | 'image'>('chat');

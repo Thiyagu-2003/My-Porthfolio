@@ -1,6 +1,80 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { skills } from '../data/skills';
 import { Cloud, Server, Database, Code, Shield, Settings } from 'lucide-react';
+
+interface SkillCategoryCardProps {
+  title: string;
+  icon: React.ReactNode;
+  items: { name: string; image: string }[];
+  delayMs: number;
+}
+
+const SkillCategoryCard: React.FC<SkillCategoryCardProps> = ({ title, icon, items, delayMs }) => {
+  const [spot, setSpot] = useState({ x: 0, y: 0, rx: 0, ry: 0, active: false });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const rx = -((y / rect.height) - 0.5) * 6;
+    const ry = ((x / rect.width) - 0.5) * 6;
+    setSpot({ x, y, rx, ry, active: true });
+  };
+
+  const handleMouseLeave = () => {
+    setSpot((prev) => ({ ...prev, rx: 0, ry: 0, active: false }));
+  };
+
+  return (
+    <div style={{ perspective: '1000px' }}>
+      <div
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        style={{
+          animationDelay: `${delayMs}ms`,
+          transform: `rotateX(${spot.rx}deg) rotateY(${spot.ry}deg)`,
+          transformStyle: 'preserve-3d',
+        }}
+        className="relative overflow-hidden surface-card p-6 hover:border-sky-500/40 dark:hover:border-sky-400/40 transition-[transform,border-color,box-shadow] duration-200 ease-out animate-fade-in-up"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+          style={{
+            opacity: spot.active ? 1 : 0,
+            background: `radial-gradient(320px circle at ${spot.x}px ${spot.y}px, rgba(14, 165, 233, 0.11), transparent 65%)`,
+          }}
+        />
+        <div className="relative z-10 flex items-center gap-3 pb-4 mb-5 border-b border-slate-200/80 dark:border-slate-800/80">
+          <div className="p-2.5 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
+            {icon}
+          </div>
+          <h3 className="text-base font-bold text-slate-900 dark:text-white">{title}</h3>
+        </div>
+
+        <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {items.map((skill) => (
+            <div
+              key={skill.name}
+              className="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/60 dark:border-white/[0.06] hover:border-sky-500/40 hover:bg-white dark:hover:bg-white/[0.06] transition-all duration-200 group"
+            >
+              <div className="w-9 h-9 rounded-lg overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700/80 p-1 flex-shrink-0 flex items-center justify-center">
+                <img
+                  src={skill.image}
+                  alt={skill.name}
+                  className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-200"
+                />
+              </div>
+              <span className="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200 leading-tight">
+                {skill.name}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
 
 const Skills: React.FC = () => {
   const headerRef = useRef<HTMLDivElement>(null);
@@ -83,42 +157,13 @@ const Skills: React.FC = () => {
         {/* Main Skills Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
           {skills.map((category, categoryIndex) => (
-            <div
+            <SkillCategoryCard
               key={category.title}
-              className="surface-card p-6 hover:border-sky-500/40 dark:hover:border-sky-500/40 transition-all duration-300 animate-fade-in-up"
-              style={{ animationDelay: `${categoryIndex * 80}ms` }}
-            >
-              {/* Category Header */}
-              <div className="flex items-center gap-3 pb-4 mb-5 border-b border-slate-200/80 dark:border-slate-800/80">
-                <div className="p-2.5 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
-                  {getCategoryIcon(category.title)}
-                </div>
-                <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                  {category.title}
-                </h3>
-              </div>
-
-              {/* Skills List */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {category.items.map((skill) => (
-                  <div
-                    key={skill.name}
-                    className="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/60 dark:border-white/[0.06] hover:border-sky-500/40 hover:bg-white dark:hover:bg-white/[0.06] transition-all duration-200 group"
-                  >
-                    <div className="w-9 h-9 rounded-lg overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700/80 p-1 flex-shrink-0 flex items-center justify-center">
-                      <img
-                        src={skill.image}
-                        alt={skill.name}
-                        className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-200"
-                      />
-                    </div>
-                    <span className="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200 leading-tight">
-                      {skill.name}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
+              title={category.title}
+              icon={getCategoryIcon(category.title)}
+              items={category.items}
+              delayMs={categoryIndex * 80}
+            />
           ))}
         </div>
 

@@ -1,31 +1,62 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Cloud, Terminal, Server, Layers } from 'lucide-react';
 
+const ROLES = ['AWS Cloud Practitioner', 'DevOps Engineer'];
+
+interface TerminalLine {
+  cmd: string;
+  out: string;
+  accent?: 'sky' | 'amber' | 'emerald' | 'slate';
+}
+
+const DEFAULT_LINES: TerminalLine[] = [
+  { cmd: 'role', out: 'DevOps & AWS Cloud Engineer', accent: 'slate' },
+  { cmd: 'certs', out: 'AWS CCP • Linux (LFS101)', accent: 'amber' },
+  { cmd: 'stack', out: 'EC2 · S3 · VPC · Terraform · Python', accent: 'sky' },
+];
+
 const Hero: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const mouseRef = useRef({ x: 0, y: 0 });
+
+  // Cycling typing headline
+  const [roleIndex, setRoleIndex] = useState(0);
   const [displayedText, setDisplayedText] = useState('');
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [isTypingComplete, setIsTypingComplete] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  // 3D tilt state
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
 
-  const fullText = 'AWS Cloud Practitioner';
+  // Interactive terminal state
+  const [terminalLines, setTerminalLines] = useState<TerminalLine[]>(DEFAULT_LINES);
+  const [cmdInput, setCmdInput] = useState('');
 
   useEffect(() => {
-    if (currentIndex < fullText.length) {
-      const timeout = setTimeout(() => {
-        setDisplayedText((prev) => prev + fullText[currentIndex]);
-        setCurrentIndex((prev) => prev + 1);
-      }, 75);
-      return () => clearTimeout(timeout);
-    } else {
-      setIsTypingComplete(true);
-    }
-  }, [currentIndex, fullText]);
+    const currentRole = ROLES[roleIndex];
+    let timeout: ReturnType<typeof setTimeout>;
 
+    if (!isDeleting && displayedText.length < currentRole.length) {
+      timeout = setTimeout(() => {
+        setDisplayedText(currentRole.slice(0, displayedText.length + 1));
+      }, 75);
+    } else if (!isDeleting && displayedText.length === currentRole.length) {
+      timeout = setTimeout(() => setIsDeleting(true), 2200);
+    } else if (isDeleting && displayedText.length > 0) {
+      timeout = setTimeout(() => {
+        setDisplayedText(currentRole.slice(0, displayedText.length - 1));
+      }, 40);
+    } else {
+      setIsDeleting(false);
+      setRoleIndex((prev) => (prev + 1) % ROLES.length);
+    }
+
+    return () => clearTimeout(timeout);
+  }, [displayedText, isDeleting, roleIndex]);
+
+  // 3D Projected Rotating Cloud-Node Globe Canvas
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
@@ -40,63 +71,91 @@ const Hero: React.FC = () => {
     resizeCanvas();
     window.addEventListener('resize', resizeCanvas);
 
-    const particles: {
-      x: number;
-      y: number;
-      size: number;
-      vx: number;
-      vy: number;
-      alpha: number;
-    }[] = [];
+    // Generate Fibonacci sphere points for a 3D cloud-node globe
+    const numPoints = 68;
+    const goldenRatio = (1 + Math.sqrt(5)) / 2;
+    const basePoints: { x: number; y: number; z: number }[] = [];
 
-    const particleCount = Math.min(42, Math.floor(window.innerWidth / 32));
-
-    for (let i = 0; i < particleCount; i++) {
-      particles.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        size: Math.random() * 2 + 1,
-        vx: (Math.random() - 0.5) * 0.35,
-        vy: (Math.random() - 0.5) * 0.35,
-        alpha: Math.random() * 0.45 + 0.15,
+    for (let i = 0; i < numPoints; i++) {
+      const theta = (2 * Math.PI * i) / goldenRatio;
+      const phi = Math.acos(1 - (2 * (i + 0.5)) / numPoints);
+      basePoints.push({
+        x: Math.sin(phi) * Math.cos(theta),
+        y: Math.cos(phi),
+        z: Math.sin(phi) * Math.sin(theta),
       });
     }
 
+    let angleY = 0;
+    let angleX = 0.25;
     let animationId = 0;
 
     const animate = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      particles.forEach((p, i) => {
-        p.x += p.vx;
-        p.y += p.vy;
+      const radius = Math.min(canvas.width, canvas.height) * 0.42;
+      const fov = 720;
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
 
-        if (p.x > canvas.width) p.x = 0;
-        if (p.x < 0) p.x = canvas.width;
-        if (p.y > canvas.height) p.y = 0;
-        if (p.y < 0) p.y = canvas.height;
+      angleY += 0.0025 + mouseRef.current.x * 0.006;
+      const targetAngleX = 0.25 + mouseRef.current.y * 0.35;
+      angleX += (targetAngleX - angleX) * 0.05;
 
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(14, 165, 233, ${p.alpha})`;
-        ctx.fill();
+      const cosY = Math.cos(angleY);
+      const sinY = Math.sin(angleY);
+      const cosX = Math.cos(angleX);
+      const sinX = Math.sin(angleX);
 
-        const maxDistance = window.innerWidth < 768 ? 90 : 135;
-        for (let j = i + 1; j < particles.length; j++) {
-          const dx = particles[j].x - p.x;
-          const dy = particles[j].y - p.y;
-          const distance = Math.sqrt(dx * dx + dy * dy);
+      const projected = basePoints.map((pt) => {
+        // Rotate around Y
+        const x1 = pt.x * cosY - pt.z * sinY;
+        const z1 = pt.z * cosY + pt.x * sinY;
+        // Rotate around X
+        const y2 = pt.y * cosX - z1 * sinX;
+        const z2 = z1 * cosX + pt.y * sinX;
 
-          if (distance < maxDistance) {
+        const worldX = x1 * radius;
+        const worldY = y2 * radius;
+        const worldZ = z2 * radius;
+
+        const scale = fov / (fov + worldZ + radius * 1.1);
+        return {
+          x: cx + worldX * scale,
+          y: cy + worldY * scale,
+          z: worldZ,
+          scale,
+        };
+      });
+
+      // Draw 3D edges between nearby sphere nodes
+      const maxEdgeDist = radius * 0.65;
+      for (let i = 0; i < projected.length; i++) {
+        for (let j = i + 1; j < projected.length; j++) {
+          const dx = projected[i].x - projected[j].x;
+          const dy = projected[i].y - projected[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < maxEdgeDist) {
+            const avgDepth = (projected[i].scale + projected[j].scale) * 0.5;
+            const alpha = Math.max(0.03, (1 - dist / maxEdgeDist) * 0.14 * avgDepth);
             ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(particles[j].x, particles[j].y);
-            const opacity = (1 - distance / maxDistance) * 0.16;
-            ctx.strokeStyle = `rgba(14, 165, 233, ${opacity})`;
+            ctx.moveTo(projected[i].x, projected[i].y);
+            ctx.lineTo(projected[j].x, projected[j].y);
+            ctx.strokeStyle = `rgba(14, 165, 233, ${alpha})`;
             ctx.lineWidth = 1;
             ctx.stroke();
           }
         }
+      }
+
+      // Draw 3D nodes
+      projected.forEach((p) => {
+        const size = Math.max(1.2, 2.6 * p.scale);
+        const alpha = Math.min(0.6, Math.max(0.12, p.scale * 0.55));
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(14, 165, 233, ${alpha})`;
+        ctx.fill();
       });
 
       animationId = requestAnimationFrame(animate);
@@ -114,14 +173,90 @@ const Hero: React.FC = () => {
     const rect = e.currentTarget.getBoundingClientRect();
     const normX = (e.clientX - rect.left) / rect.width - 0.5;
     const normY = (e.clientY - rect.top) / rect.height - 0.5;
+    mouseRef.current = { x: normX, y: normY };
     setTilt({
-      x: -normY * 14,
-      y: normX * 14,
+      x: -normY * 12,
+      y: normX * 12,
     });
   };
 
   const handleMouseLeave = () => {
+    mouseRef.current = { x: 0, y: 0 };
     setTilt({ x: 0, y: 0 });
+  };
+
+  const runCommand = (rawCmd: string) => {
+    const cmd = rawCmd.trim().toLowerCase();
+    if (!cmd) return;
+
+    if (cmd === 'clear' || cmd === 'reset') {
+      setTerminalLines(DEFAULT_LINES);
+      return;
+    }
+
+    let response: TerminalLine;
+    switch (cmd) {
+      case 'help':
+        response = {
+          cmd,
+          out: 'cmds: whoami, certs, skills, projects, contact, clear',
+          accent: 'sky',
+        };
+        break;
+      case 'whoami':
+        response = {
+          cmd,
+          out: 'Thiyagu S • DevOps Engineer @ Unipro Tech',
+          accent: 'emerald',
+        };
+        break;
+      case 'certs':
+        response = {
+          cmd,
+          out: 'AWS Cloud Practitioner • AWS re/Start • LFS101',
+          accent: 'amber',
+        };
+        break;
+      case 'skills':
+        response = { cmd, out: 'Navigating to #skills...', accent: 'sky' };
+        document.getElementById('skills')?.scrollIntoView({ behavior: 'smooth' });
+        break;
+      case 'projects':
+        response = { cmd, out: 'Navigating to #projects...', accent: 'sky' };
+        document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+        break;
+      case 'contact':
+        response = { cmd, out: 'Navigating to #contact...', accent: 'emerald' };
+        document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+        break;
+      default:
+        response = {
+          cmd,
+          out: `unknown cmd "${cmd}" — type "help"`,
+          accent: 'slate',
+        };
+    }
+
+    setTerminalLines((prev) => [...prev.slice(-2), response]);
+  };
+
+  const handleTerminalSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    runCommand(cmdInput);
+    setCmdInput('');
+  };
+
+  const accentTextClass = (accent?: TerminalLine['accent']) => {
+    switch (accent) {
+      case 'amber':
+        return 'text-amber-600 dark:text-amber-400 font-medium';
+      case 'emerald':
+        return 'text-emerald-600 dark:text-emerald-400 font-medium';
+      case 'sky':
+        return 'text-sky-600 dark:text-sky-400 font-medium';
+      default:
+        return 'text-slate-900 dark:text-slate-100 font-medium';
+    }
   };
 
   return (
@@ -167,7 +302,7 @@ const Hero: React.FC = () => {
           <div className="absolute inset-2.5 rounded-xl border border-sky-500/20 dark:border-white/[0.08]" />
         </div>
 
-        {/* Floating 3D Cloud Chip - Outer Left (away from photo) */}
+        {/* Floating 3D Cloud Chip - Outer Left */}
         <div
           className="hidden md:block absolute top-[44%] left-[6%] lg:left-[12%] transition-transform duration-200 ease-out"
           style={{
@@ -182,7 +317,7 @@ const Hero: React.FC = () => {
           </div>
         </div>
 
-        {/* Floating 3D DevOps Chip - Outer Right (away from photo) */}
+        {/* Floating 3D DevOps Chip - Outer Right */}
         <div
           className="hidden md:block absolute top-[32%] right-[6%] lg:right-[12%] transition-transform duration-200 ease-out"
           style={{
@@ -257,29 +392,40 @@ const Hero: React.FC = () => {
 
               {/* Terminal Body */}
               <div className="p-4 sm:p-5 font-mono text-xs sm:text-[13px] space-y-2 leading-relaxed">
-                <div className="flex items-center gap-2">
-                  <span className="text-sky-600 dark:text-sky-400 font-semibold">$</span>
-                  <span className="text-slate-500 dark:text-slate-400">role</span>
-                  <span className="text-slate-400 dark:text-slate-500">→</span>
-                  <span className="text-slate-900 dark:text-slate-100 font-medium">
-                    DevOps &amp; AWS Cloud Engineer
-                  </span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-sky-600 dark:text-sky-400 font-semibold">$</span>
-                  <span className="text-slate-500 dark:text-slate-400">certs</span>
-                  <span className="text-slate-400 dark:text-slate-500">→</span>
-                  <span className="text-amber-600 dark:text-amber-400 font-medium">
-                    AWS CCP • Linux (LFS101)
-                  </span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-sky-600 dark:text-sky-400 font-semibold">$</span>
-                  <span className="text-slate-500 dark:text-slate-400">stack</span>
-                  <span className="text-slate-400 dark:text-slate-500">→</span>
-                  <span className="text-slate-700 dark:text-slate-300">
-                    EC2 · S3 · VPC · Terraform · Python
-                  </span>
+                {terminalLines.map((line, idx) => (
+                  <div key={idx} className="flex items-center gap-2 min-w-0">
+                    <span className="text-sky-600 dark:text-sky-400 font-semibold flex-shrink-0">$</span>
+                    <span className="text-slate-500 dark:text-slate-400 flex-shrink-0">{line.cmd}</span>
+                    <span className="text-slate-400 dark:text-slate-500 flex-shrink-0">→</span>
+                    <span className={`truncate ${accentTextClass(line.accent)}`}>{line.out}</span>
+                  </div>
+                ))}
+
+                {/* Interactive Prompt */}
+                <form onSubmit={handleTerminalSubmit} className="flex items-center gap-2 pt-1.5 border-t border-slate-200/60 dark:border-white/[0.06]">
+                  <span className="text-emerald-600 dark:text-emerald-400 font-semibold">$</span>
+                  <input
+                    type="text"
+                    value={cmdInput}
+                    onChange={(e) => setCmdInput(e.target.value)}
+                    placeholder="type help, whoami, projects..."
+                    aria-label="Interactive hero terminal command"
+                    className="w-full bg-transparent text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none text-xs"
+                  />
+                </form>
+
+                {/* Quick Command Pills */}
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  {['whoami', 'certs', 'projects', 'contact'].map((cmd) => (
+                    <button
+                      key={cmd}
+                      type="button"
+                      onClick={() => runCommand(cmd)}
+                      className="px-2 py-0.5 rounded-md text-[10px] bg-slate-100 dark:bg-white/[0.05] hover:bg-sky-500/15 text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 border border-slate-200/80 dark:border-white/[0.08] transition-colors"
+                    >
+                      {cmd}
+                    </button>
+                  ))}
                 </div>
               </div>
             </div>
@@ -310,17 +456,13 @@ const Hero: React.FC = () => {
 
         {/* Main Headline */}
         <h1
-          className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-heading font-bold tracking-tight mb-6 animate-fade-in-up"
+          className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-heading font-bold tracking-tight mb-6 min-h-[1.2em] animate-fade-in-up"
           style={{ animationDelay: '0.2s' }}
         >
           <span className="bg-gradient-to-r from-slate-900 via-sky-700 to-sky-500 dark:from-white dark:via-sky-200 dark:to-sky-400 bg-clip-text text-transparent">
             {displayedText}
           </span>
-          <span
-            className={`inline-block w-[3px] h-8 sm:h-11 md:h-14 bg-sky-500 ml-1.5 align-middle rounded-full ${
-              isTypingComplete ? 'animate-blink' : 'animate-pulse'
-            }`}
-          />
+          <span className="inline-block w-[3px] h-8 sm:h-11 md:h-14 bg-sky-500 ml-1.5 align-middle rounded-full animate-blink" />
         </h1>
 
         {/* Subtitle */}
@@ -328,7 +470,7 @@ const Hero: React.FC = () => {
           className="text-base sm:text-lg md:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed mb-10 animate-fade-in-up"
           style={{ animationDelay: '0.25s' }}
         >
-          Fresh Computer Applications graduate passionate about AWS cloud architecture, Linux systems, and infrastructure automation—building reliable, scalable cloud solutions.
+          DevOps Engineer &amp; AWS Certified Cloud Practitioner focused on cloud architecture, Linux systems, and infrastructure automation—building reliable, scalable cloud solutions.
         </p>
 
         {/* CTAs */}

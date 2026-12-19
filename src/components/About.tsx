@@ -21,7 +21,8 @@ const About: React.FC = () => {
       isCurrent: true,
       logo: '/unipro-logo.png',
       logoBg: 'bg-white p-1.5',
-      description: '',
+      description:
+        'Working on CI/CD automation, cloud infrastructure provisioning, containerization, and system monitoring to support reliable application deployments.',
     },
     {
       title: 'Cloud Engineer',

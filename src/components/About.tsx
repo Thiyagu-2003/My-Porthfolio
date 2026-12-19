@@ -1,11 +1,16 @@
-import React from 'react';
-import { Github, Linkedin, Mail, Download, Briefcase, GraduationCap } from 'lucide-react';
+import React, { useState } from 'react';
+import { Github, Linkedin, Mail, Download, Briefcase, GraduationCap, ChevronDown } from 'lucide-react';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 
 const About: React.FC = () => {
   const headingAnimation = useScrollAnimation();
   const leftColumnAnimation = useScrollAnimation();
   const rightColumnAnimation = useScrollAnimation({ threshold: 0.1 });
+  const [expandedJobs, setExpandedJobs] = useState<Record<number, boolean>>({});
+
+  const toggleJobSummary = (index: number) => {
+    setExpandedJobs((prev) => ({ ...prev, [index]: !prev[index] }));
+  };
 
   const experience = [
     {
@@ -240,9 +245,27 @@ const About: React.FC = () => {
                       </div>
                     </div>
                     {job.description && (
-                      <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-[65ch] mt-3">
-                        {job.description}
-                      </p>
+                      <div className="mt-3">
+                        <button
+                          type="button"
+                          onClick={() => toggleJobSummary(index)}
+                          aria-expanded={!!expandedJobs[index]}
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-600 dark:text-sky-400 hover:text-sky-700 dark:hover:text-sky-300 transition-colors"
+                        >
+                          <span>{expandedJobs[index] ? 'Hide summary' : 'Show summary'}</span>
+                          <ChevronDown
+                            size={14}
+                            className={`transition-transform duration-200 ${
+                              expandedJobs[index] ? 'rotate-180' : ''
+                            }`}
+                          />
+                        </button>
+                        {expandedJobs[index] && (
+                          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-[65ch] mt-2.5 animate-fade-in">
+                            {job.description}
+                          </p>
+                        )}
+                      </div>
                     )}
                   </div>
                 ))}

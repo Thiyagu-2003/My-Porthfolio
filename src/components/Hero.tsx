@@ -160,7 +160,7 @@ const Hero: React.FC = () => {
       id="home"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative min-h-[100dvh] flex items-center justify-center overflow-hidden pt-28 pb-20 bg-grid-pattern"
+      className="relative min-h-[min(100dvh,920px)] flex items-center justify-center overflow-hidden pt-28 pb-20 bg-grid-pattern"
     >
       <canvas ref={canvasRef} className="absolute inset-0 z-0 pointer-events-none" />
 

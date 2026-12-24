@@ -9,11 +9,19 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-    <!-- Modern Typography: Space Grotesk for headings, Plus Jakarta Sans for body, JetBrains Mono for technical metadata -->
+    <!-- Modern Typography: Space Grotesk for headings, Plus Jakarta Sans for body, JetBrains Mono for technical metadata (non-render-blocking) -->
     <link
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
     <title>Thiyagu S — DevOps Engineer &amp; AWS Cloud Practitioner</title>
     <link rel="canonical" href="https://me.thiyagu.workers.dev/" />
     <link rel="ard" href="/.well-known/ard.json" />

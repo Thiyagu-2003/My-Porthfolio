@@ -1,26 +1,38 @@
 {
-  "version": "1.0",
-  "name": "Thiyagu S — Portfolio",
-  "description": "Official portfolio of Thiyagu S, DevOps Engineer at Unipro Tech Solutions and AWS Certified Cloud Practitioner.",
-  "url": "https://me.thiyagu.workers.dev/",
-  "resources": [
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Thiyagu S",
+    "identifier": "me.thiyagu.workers.dev",
+    "documentationUrl": "https://me.thiyagu.workers.dev/llms.txt",
+    "logoUrl": "https://me.thiyagu.workers.dev/favicon.svg"
+  },
+  "entries": [
     {
-      "name": "llms.txt",
-      "type": "documentation",
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:me.thiyagu.workers.dev:docs:llms",
+      "displayName": "Thiyagu S Portfolio Summary (llms.txt)",
+      "type": "text/markdown",
       "url": "https://me.thiyagu.workers.dev/llms.txt",
-      "format": "text/markdown"
+      "description": "Machine-readable markdown summary of Thiyagu S's DevOps Engineer role, AWS certifications, technical skills, and contact links.",
+      "representativeQueries": [
+        "Who is Thiyagu S?",
+        "What are Thiyagu S's DevOps and AWS skills?",
+        "How can I contact Thiyagu S?"
+      ],
+      "tags": ["portfolio", "devops", "aws", "llms-txt"]
     },
     {
-      "name": "Sitemap",
-      "type": "sitemap",
-      "url": "https://me.thiyagu.workers.dev/sitemap.xml",
-      "format": "application/xml"
-    },
-    {
-      "name": "Resume",
-      "type": "document",
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:me.thiyagu.workers.dev:profile:resume",
+      "displayName": "Thiyagu S Resume (PDF)",
+      "type": "application/pdf",
       "url": "https://me.thiyagu.workers.dev/resume.pdf",
-      "format": "application/pdf"
+      "description": "Downloadable PDF resume for Thiyagu S, DevOps Engineer & AWS Certified Cloud Practitioner.",
+      "representativeQueries": [
+        "Download Thiyagu S resume",
+        "View Thiyagu S work experience and certifications"
+      ],
+      "tags": ["resume", "cv", "pdf"]
     }
   ]
 }

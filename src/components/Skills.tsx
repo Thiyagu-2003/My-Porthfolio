@@ -63,6 +63,10 @@ const SkillCategoryCard: React.FC<SkillCategoryCardProps> = ({ title, icon, item
                 <img
                   src={skill.image}
                   alt={skill.name}
+                  width={36}
+                  height={36}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-200"
                 />
               </div>

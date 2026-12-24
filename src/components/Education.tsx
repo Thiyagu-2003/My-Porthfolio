@@ -186,6 +186,10 @@ const Education: React.FC = () => {
                       <img
                         src={cert.badge}
                         alt={cert.name}
+                        width={64}
+                        height={64}
+                        loading="lazy"
+                        decoding="async"
                         className="w-16 h-16 object-contain rounded-lg bg-white dark:bg-slate-900 p-1.5 border border-slate-200/70 dark:border-slate-700/70 flex-shrink-0"
                       />
                       <div className="min-w-0 flex-1">

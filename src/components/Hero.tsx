@@ -292,10 +292,9 @@ const Hero: React.FC = () => {
           </span>
         </p>
 
-        {/* Main Headline */}
+        {/* Main Headline (no opacity:0 delay so LCP renders immediately) */}
         <h1
-          className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-heading font-bold tracking-tight mb-6 min-h-[2.4em] sm:min-h-[1.2em] animate-fade-in-up"
-          style={{ animationDelay: '0.2s' }}
+          className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-heading font-bold tracking-tight mb-6 min-h-[2.4em] sm:min-h-[1.2em]"
         >
           <span className="bg-gradient-to-r from-slate-900 via-sky-700 to-sky-500 dark:from-white dark:via-sky-200 dark:to-sky-400 bg-clip-text text-transparent">
             <ScrambleText text={ROLES[roleIndex]} durationMs={650} className="tabular-nums" />

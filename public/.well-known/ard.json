@@ -1,0 +1,26 @@
+{
+  "version": "1.0",
+  "name": "Thiyagu S — Portfolio",
+  "description": "Official portfolio of Thiyagu S, DevOps Engineer at Unipro Tech Solutions and AWS Certified Cloud Practitioner.",
+  "url": "https://me.thiyagu.workers.dev/",
+  "resources": [
+    {
+      "name": "llms.txt",
+      "type": "documentation",
+      "url": "https://me.thiyagu.workers.dev/llms.txt",
+      "format": "text/markdown"
+    },
+    {
+      "name": "Sitemap",
+      "type": "sitemap",
+      "url": "https://me.thiyagu.workers.dev/sitemap.xml",
+      "format": "application/xml"
+    },
+    {
+      "name": "Resume",
+      "type": "document",
+      "url": "https://me.thiyagu.workers.dev/resume.pdf",
+      "format": "application/pdf"
+    }
+  ]
+}

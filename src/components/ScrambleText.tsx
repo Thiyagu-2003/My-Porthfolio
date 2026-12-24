@@ -83,7 +83,8 @@ const ScrambleText: React.FC<ScrambleTextProps> = ({
   }, [text, trigger, durationMs]);
 
   return (
-    <span aria-label={text} className={className}>
+    <span className={className}>
+      <span className="sr-only">{text}</span>
       <span aria-hidden="true">{output}</span>
     </span>
   );

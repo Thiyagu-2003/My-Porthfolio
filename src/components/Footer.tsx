@@ -28,7 +28,7 @@ const Footer: React.FC = () => {
               <a
                 href="https://www.linkedin.com/in/thiyagu-s-ai"
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="me noopener noreferrer"
                 aria-label="LinkedIn"
                 className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 transition-colors"
               >
@@ -38,7 +38,7 @@ const Footer: React.FC = () => {
               <a
                 href="https://github.com/Thiyagu-2003"
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="me noopener noreferrer"
                 aria-label="GitHub"
                 className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 transition-colors"
               >

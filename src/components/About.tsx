@@ -72,7 +72,9 @@ const About: React.FC = () => {
               <div className="relative w-full aspect-[11/10] sm:aspect-[4/3] lg:aspect-auto lg:h-[340px] overflow-hidden bg-slate-200 dark:bg-slate-800 border-b border-slate-200/80 dark:border-white/[0.08]">
                 <img
                   src="/Thiyagu2.png"
-                  alt="Thiyagu S - AWS Cloud Practitioner"
+                  alt="Thiyagu S — DevOps Engineer and AWS Certified Cloud Practitioner"
+                  width={928}
+                  height={1120}
                   className="w-full h-full object-cover object-[50%_14%] dark:brightness-95 dark:contrast-[1.03] transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="hidden dark:block absolute inset-0 shadow-[inset_0_0_28px_rgba(17,22,34,0.55)] pointer-events-none" />
@@ -103,7 +105,7 @@ const About: React.FC = () => {
                   <a
                     href="https://github.com/Thiyagu-2003"
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="me noopener noreferrer"
                     aria-label="GitHub Profile"
                     className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-500/10 border border-slate-200/80 dark:border-slate-700/80 transition-all duration-200"
                   >
@@ -113,7 +115,7 @@ const About: React.FC = () => {
                   <a
                     href="https://www.linkedin.com/in/thiyagu-s-ai"
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="me noopener noreferrer"
                     aria-label="LinkedIn Profile"
                     className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-500/10 border border-slate-200/80 dark:border-slate-700/80 transition-all duration-200"
                   >

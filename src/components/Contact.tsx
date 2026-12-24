@@ -232,7 +232,7 @@ const Contact: React.FC = () => {
                 <a
                   href="https://www.linkedin.com/in/thiyagu-s-ai"
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="me noopener noreferrer"
                   aria-label="LinkedIn"
                   className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-500/10 border border-slate-200/80 dark:border-slate-700/80 transition-colors"
                 >
@@ -242,7 +242,7 @@ const Contact: React.FC = () => {
                 <a
                   href="https://github.com/Thiyagu-2003"
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="me noopener noreferrer"
                   aria-label="GitHub"
                   className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-500/10 border border-slate-200/80 dark:border-slate-700/80 transition-colors"
                 >

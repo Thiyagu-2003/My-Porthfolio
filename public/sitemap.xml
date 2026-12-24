@@ -1,9 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://me.thiyagu.workers.dev/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://me.thiyagu.workers.dev/Thiyagu2.png</image:loc>
+      <image:title>Thiyagu S — DevOps Engineer and AWS Certified Cloud Practitioner</image:title>
+      <image:caption>Official profile portrait of Thiyagu S, DevOps Engineer at Unipro Tech Solutions in Chennai, India.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://me.thiyagu.workers.dev/resume.pdf</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>

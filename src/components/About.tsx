@@ -48,7 +48,7 @@ const About: React.FC = () => {
           ref={headingAnimation.ref}
           className={`mb-14 scroll-animate ${headingAnimation.isVisible ? 'visible' : ''}`}
         >
-          <span className="font-mono text-xs uppercase tracking-widest text-sky-600 dark:text-sky-400 font-semibold block mb-2">
+          <span className="font-mono text-xs uppercase tracking-widest text-sky-700 dark:text-sky-400 font-semibold block mb-2">
             <ScrambleText text="01 // About" trigger={headingAnimation.isVisible} durationMs={500} />
           </span>
           <h2 className="text-3xl md:text-4xl font-bold mb-3 text-slate-900 dark:text-white">
@@ -84,7 +84,7 @@ const About: React.FC = () => {
                 <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-1">
                   Thiyagu S
                 </h3>
-                <p className="font-mono text-xs uppercase tracking-wider text-sky-600 dark:text-sky-400 font-medium mb-3">
+                <p className="font-mono text-xs uppercase tracking-wider text-sky-700 dark:text-sky-400 font-medium mb-3">
                   DevOps Engineer • AWS Certified
                 </p>
 
@@ -189,7 +189,7 @@ const About: React.FC = () => {
                 <p className="font-semibold text-slate-900 dark:text-slate-100">
                   BCA (Bachelor of Computer Applications)
                 </p>
-                <p className="text-sm text-sky-600 dark:text-sky-400 font-medium mt-0.5">
+                <p className="text-sm text-sky-700 dark:text-sky-400 font-medium mt-0.5">
                   University of Madras • 2025
                 </p>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">
@@ -280,7 +280,7 @@ const About: React.FC = () => {
                               {job.title}
                             </h4>
                             {job.isCurrent && (
-                              <span className="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                              <span className="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
                                 Present
                               </span>
                             )}
@@ -289,7 +289,7 @@ const About: React.FC = () => {
                             {job.period}
                           </span>
                         </div>
-                        <p className="text-sm font-medium text-sky-600 dark:text-sky-400">
+                        <p className="text-sm font-medium text-sky-700 dark:text-sky-400">
                           {job.company}
                         </p>
                         {job.location && (
@@ -305,7 +305,7 @@ const About: React.FC = () => {
                           type="button"
                           onClick={() => toggleJobSummary(index)}
                           aria-expanded={!!expandedJobs[index]}
-                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-600 dark:text-sky-400 hover:text-sky-700 dark:hover:text-sky-300 transition-colors"
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 transition-colors"
                         >
                           <span>{expandedJobs[index] ? 'Hide summary' : 'Show summary'}</span>
                           <ChevronDown

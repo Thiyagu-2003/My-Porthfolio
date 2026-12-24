@@ -220,11 +220,11 @@ const HeroTerminal: React.FC = () => {
   const accentTextClass = (accent?: TerminalEntry['accent']) => {
     switch (accent) {
       case 'amber':
-        return 'text-amber-600 dark:text-amber-400 font-medium';
+        return 'text-amber-700 dark:text-amber-400 font-medium';
       case 'emerald':
-        return 'text-emerald-600 dark:text-emerald-400 font-medium';
+        return 'text-emerald-700 dark:text-emerald-400 font-medium';
       case 'sky':
-        return 'text-sky-600 dark:text-sky-400 font-medium';
+        return 'text-sky-700 dark:text-sky-400 font-medium';
       default:
         return 'text-slate-900 dark:text-slate-100 font-medium';
     }
@@ -246,7 +246,7 @@ const HeroTerminal: React.FC = () => {
         <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
           thiyagu@aws-cloud:~
         </span>
-        <span className="inline-flex items-center gap-1 font-mono text-[10px] text-emerald-600 dark:text-emerald-400">
+        <span className="inline-flex items-center gap-1 font-mono text-[10px] text-emerald-700 dark:text-emerald-400">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
           bash
         </span>
@@ -256,15 +256,15 @@ const HeroTerminal: React.FC = () => {
       <div className="p-4 sm:p-5 font-mono text-xs sm:text-[13px] leading-relaxed">
         <div ref={bodyRef} className="space-y-1.5 max-h-36 overflow-y-auto pr-1">
           {lines.length === 0 ? (
-            <p className="text-slate-400 dark:text-slate-500 text-xs">
+            <p className="text-slate-500 dark:text-slate-400 text-xs">
               Terminal cleared. Type &quot;help&quot; or press Tab.
             </p>
           ) : (
             lines.map((line, idx) => (
               <div key={idx} className="flex items-start gap-2 min-w-0">
-                <span className="text-sky-600 dark:text-sky-400 font-semibold flex-shrink-0">$</span>
-                <span className="text-slate-500 dark:text-slate-400 flex-shrink-0">{line.cmd}</span>
-                <span className="text-slate-400 dark:text-slate-500 flex-shrink-0">→</span>
+                <span className="text-sky-700 dark:text-sky-400 font-semibold flex-shrink-0">$</span>
+                <span className="text-slate-600 dark:text-slate-400 flex-shrink-0">{line.cmd}</span>
+                <span className="text-slate-500 dark:text-slate-400 flex-shrink-0">→</span>
                 <span className={`break-words ${accentTextClass(line.accent)}`}>{line.out}</span>
               </div>
             ))
@@ -276,7 +276,7 @@ const HeroTerminal: React.FC = () => {
           onSubmit={handleSubmit}
           className="flex items-center gap-2 pt-2.5 mt-2.5 border-t border-slate-200/60 dark:border-white/[0.06]"
         >
-          <span className="text-emerald-600 dark:text-emerald-400 font-semibold flex-shrink-0">$</span>
+          <span className="text-emerald-700 dark:text-emerald-400 font-semibold flex-shrink-0">$</span>
           <div className="relative flex-1 min-w-0">
             {/* Ghost suggestion behind input (tappable on mobile) */}
             {suggestion && (

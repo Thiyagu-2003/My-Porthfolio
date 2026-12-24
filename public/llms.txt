@@ -1,0 +1,27 @@
+# Thiyagu S — DevOps Engineer & AWS Certified Cloud Practitioner
+
+> Official portfolio of Thiyagu S, a DevOps Engineer at Unipro Tech Solutions and AWS Certified Cloud Practitioner based in Chennai, India.
+
+## Overview
+- **Website:** https://me.thiyagu.workers.dev/
+- **Role:** DevOps Engineer at Unipro Tech Solutions (Mar 2026 – Present)
+- **Location:** Chennai, Tamil Nadu, India
+- **Email:** thiyaguscloud@gmail.com
+- **LinkedIn:** https://www.linkedin.com/in/thiyagu-s-ai
+- **GitHub:** https://github.com/Thiyagu-2003
+- **Resume (PDF):** https://me.thiyagu.workers.dev/resume.pdf
+
+## Core Skills
+- **Cloud & IaC:** Amazon Web Services (EC2, S3, VPC, IAM, RDS, Lambda, EBS, EFS, Route 53, CloudFront), Terraform, AWS CLI
+- **CI/CD & Artifacts:** Jenkins, Sonatype Nexus, Git
+- **Servers & OS:** Windows Server, IIS Web Server, Linux (Ubuntu / Amazon Linux), Apache2, Nginx
+- **Scripting & Databases:** Python, PowerShell, Bash, MySQL, PostgreSQL
+
+## Certifications
+- [AWS Certified Cloud Practitioner (2025)](https://www.credly.com/badges/6af4ce09-0416-4ce9-a818-cf09739b5990/public_url)
+- [AWS re/Start Graduate (2025)](https://www.credly.com/badges/8ca6f86f-663d-4308-9940-0e4c4661f07a/)
+- [LFS101: Introduction to Linux (2026)](https://www.credly.com/earner/earned/badge/75ea92cc-1a07-4a10-a291-3758a0589de7)
+
+## Education
+- **BCA (Bachelor of Computer Applications)** — University of Madras (2022 – 2025)
+- **AWS re/Start Cloud Computing Program** — Cultus Education & Technology Services (Jul 2025 – Nov 2025)

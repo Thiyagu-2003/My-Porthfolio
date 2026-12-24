@@ -117,7 +117,7 @@ const Contact: React.FC = () => {
           ref={headingAnimation.ref}
           className={`mb-14 scroll-animate ${headingAnimation.isVisible ? 'visible' : ''}`}
         >
-          <span className="font-mono text-xs uppercase tracking-widest text-sky-600 dark:text-sky-400 font-semibold block mb-2">
+          <span className="font-mono text-xs uppercase tracking-widest text-sky-700 dark:text-sky-400 font-semibold block mb-2">
             <ScrambleText text="05 // Contact" trigger={headingAnimation.isVisible} durationMs={500} />
           </span>
           <h2 className="text-3xl md:text-4xl font-bold mb-3 text-slate-900 dark:text-white">

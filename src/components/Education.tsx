@@ -71,7 +71,7 @@ const Education: React.FC = () => {
           ref={headingAnimation.ref}
           className={`mb-14 scroll-animate ${headingAnimation.isVisible ? 'visible' : ''}`}
         >
-          <span className="font-mono text-xs uppercase tracking-widest text-sky-600 dark:text-sky-400 font-semibold block mb-2">
+          <span className="font-mono text-xs uppercase tracking-widest text-sky-700 dark:text-sky-400 font-semibold block mb-2">
             <ScrambleText text="02 // Credentials" trigger={headingAnimation.isVisible} durationMs={550} />
           </span>
           <h2 className="text-3xl md:text-4xl font-bold mb-3 text-slate-900 dark:text-white">
@@ -127,7 +127,7 @@ const Education: React.FC = () => {
                       </span>
                     </div>
 
-                    <p className="text-sm font-semibold text-sky-600 dark:text-sky-400">
+                    <p className="text-sm font-semibold text-sky-700 dark:text-sky-400">
                       {edu.institution}
                     </p>
 
@@ -192,7 +192,7 @@ const Education: React.FC = () => {
                         <h4 className="font-bold text-sm sm:text-base text-slate-900 dark:text-white leading-snug">
                           {cert.name}
                         </h4>
-                        <p className="text-xs font-medium text-sky-600 dark:text-sky-400 mt-0.5">
+                        <p className="text-xs font-medium text-sky-700 dark:text-sky-400 mt-0.5">
                           {cert.issuer} • <span className="tabular-nums">{cert.year}</span>
                         </p>
                         <p className="font-mono text-[11px] text-slate-500 dark:text-slate-400 mt-1.5 truncate">

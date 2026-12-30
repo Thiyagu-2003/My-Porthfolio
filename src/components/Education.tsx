@@ -59,7 +59,7 @@ const Education: React.FC = () => {
       issuer: 'The Linux Foundation',
       year: '2026',
       credentialId: '75ea92cc-1a07-4a10-a291-3758a0589de7',
-      link: 'https://www.credly.com/earner/earned/badge/75ea92cc-1a07-4a10-a291-3758a0589de7',
+      link: 'https://www.credly.com/badges/75ea92cc-1a07-4a10-a291-3758a0589de7/public_url',
       badge: '/linux-bage.png',
     },
   ];

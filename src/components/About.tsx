@@ -71,7 +71,7 @@ const About: React.FC = () => {
             <div className="surface-card overflow-hidden group flex flex-col">
               <div className="relative w-full aspect-[11/10] sm:aspect-[4/3] lg:aspect-auto lg:h-[340px] overflow-hidden bg-slate-200 dark:bg-slate-800 border-b border-slate-200/80 dark:border-white/[0.08]">
                 <img
-                  src="/Thiyagu2.webp"
+                  src="/thiyagu-s-devops-engineer.webp"
                   alt="Thiyagu S — DevOps Engineer and AWS Certified Cloud Practitioner"
                   width={928}
                   height={1120}

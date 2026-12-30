@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { X, ExternalLink, Github } from 'lucide-react';
+import { X, ExternalLink } from 'lucide-react';
+import { GitHubIcon } from './BrandIcons';
 import ProjectCard from './ProjectCard';
 import { projects, ProjectType } from '../data/projects';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
@@ -178,7 +179,7 @@ const Projects: React.FC = () => {
                     rel="noopener noreferrer"
                     className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border border-slate-200 dark:border-white/[0.12] bg-white dark:bg-white/[0.04] hover:bg-slate-50 dark:hover:bg-white/[0.08] text-slate-800 dark:text-slate-200 font-semibold text-sm transition-colors"
                   >
-                    <Github size={16} />
+                    <GitHubIcon size={16} />
                     Source Code
                   </a>
                 )}

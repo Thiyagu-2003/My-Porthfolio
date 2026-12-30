@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { ExternalLink, Github, Eye, Code2 } from 'lucide-react';
+import { ExternalLink, Eye, Code2 } from 'lucide-react';
+import { GitHubIcon } from './BrandIcons';
 import { ProjectType } from '../data/projects';
 
 interface ProjectCardProps {
@@ -65,7 +66,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect }) => {
                   className="p-2 rounded-lg bg-slate-900/70 backdrop-blur-md border border-white/15 text-white hover:bg-sky-500 hover:border-sky-400 transition-colors duration-200"
                   title="View Code"
                 >
-                  <Github size={16} />
+                  <GitHubIcon size={16} className="!text-white" />
                 </a>
               )}
               {project.demo && (

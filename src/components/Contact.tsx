@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Send, Github, Linkedin, CheckCircle2, AlertCircle, Copy, Check } from 'lucide-react';
+import { Phone, MapPin, Send, CheckCircle2, AlertCircle, Copy, Check } from 'lucide-react';
+import { GitHubIcon, LinkedInIcon, WhatsAppIcon, GmailIcon, brandTileClasses } from './BrandIcons';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import ScrambleText from './ScrambleText';
 
@@ -143,8 +144,8 @@ const Contact: React.FC = () => {
                   href="mailto:thiyaguscloud@gmail.com"
                   className="flex items-start gap-4 min-w-0 flex-1"
                 >
-                  <div className="p-2.5 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20 flex-shrink-0">
-                    <Mail size={18} />
+                  <div className={`p-2.5 rounded-xl flex-shrink-0 ${brandTileClasses.gmail}`}>
+                    <GmailIcon size={18} />
                   </div>
                   <div className="min-w-0">
                     <p className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-0.5">
@@ -178,7 +179,7 @@ const Contact: React.FC = () => {
                   href="tel:+918015113607"
                   className="flex items-start gap-4 min-w-0 flex-1"
                 >
-                  <div className="p-2.5 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20 flex-shrink-0">
+                  <div className={`p-2.5 rounded-xl flex-shrink-0 ${brandTileClasses.phone}`}>
                     <Phone size={18} />
                   </div>
                   <div>
@@ -209,7 +210,7 @@ const Contact: React.FC = () => {
 
               {/* Location */}
               <div className="flex items-start gap-4 p-3 -mx-3 rounded-xl">
-                <div className="p-2.5 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20 flex-shrink-0">
+                <div className={`p-2.5 rounded-xl flex-shrink-0 ${brandTileClasses.location}`}>
                   <MapPin size={18} />
                 </div>
                 <div>
@@ -234,9 +235,9 @@ const Contact: React.FC = () => {
                   target="_blank"
                   rel="me noopener noreferrer"
                   aria-label="LinkedIn"
-                  className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-500/10 border border-slate-200/80 dark:border-slate-700/80 transition-colors"
+                  className={`p-2.5 rounded-xl transition-all duration-200 hover:-translate-y-0.5 ${brandTileClasses.linkedin}`}
                 >
-                  <Linkedin size={19} />
+                  <LinkedInIcon size={19} />
                 </a>
 
                 <a
@@ -244,9 +245,9 @@ const Contact: React.FC = () => {
                   target="_blank"
                   rel="me noopener noreferrer"
                   aria-label="GitHub"
-                  className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-500/10 border border-slate-200/80 dark:border-slate-700/80 transition-colors"
+                  className={`p-2.5 rounded-xl transition-all duration-200 hover:-translate-y-0.5 ${brandTileClasses.github}`}
                 >
-                  <Github size={19} />
+                  <GitHubIcon size={19} />
                 </a>
 
                 <a
@@ -254,21 +255,9 @@ const Contact: React.FC = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="WhatsApp"
-                  className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-500/10 border border-slate-200/80 dark:border-slate-700/80 transition-colors"
+                  className={`p-2.5 rounded-xl transition-all duration-200 hover:-translate-y-0.5 ${brandTileClasses.whatsapp}`}
                 >
-                  <svg
-                    width="19"
-                    height="19"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    viewBox="0 0 24 24"
-                  >
-                    <path d="M3 21l1.7-4.8a9 9 0 1 1 3.3 3.2L3 21z" />
-                    <path d="M16.7 13.4c-.2-.1-1.2-.6-1.4-.7s-.3-.1-.5.1c-.2.2-.6.7-.7.8s-.3.2-.5.1c-.2-.1-.9-.3-1.7-1-.6-.5-1-1.2-1.1-1.4-.1-.2 0-.3.2-.5.1-.1.2-.3.3-.4.1-.2.1-.3.2-.5 0-.2 0-.4 0-.5s-.5-1.4-.7-1.9c-.2-.5-.4-.4-.5-.4h-.4c-.2 0-.5.1-.7.3-.2.2-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.7 2.6 4.2 3.6.6.2 1.1.4 1.4.5.6.2 1.1.2 1.5.1.5-.1 1.2-.5 1.3-.9.2-.4.2-.8.2-.9 0-.1-.1-.2-.3-.3z" />
-                  </svg>
+                  <WhatsAppIcon size={19} />
                 </a>
               </div>
             </div>

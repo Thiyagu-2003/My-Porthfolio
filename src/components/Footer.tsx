@@ -1,5 +1,6 @@
 import React from 'react';
-import { Github, Linkedin, ArrowUp } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
+import { GitHubIcon, LinkedInIcon, WhatsAppIcon, brandTileClasses } from './BrandIcons';
 
 const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
@@ -30,9 +31,9 @@ const Footer: React.FC = () => {
                 target="_blank"
                 rel="me noopener noreferrer"
                 aria-label="LinkedIn"
-                className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 transition-colors"
+                className={`p-2 rounded-lg transition-all duration-200 hover:-translate-y-0.5 ${brandTileClasses.linkedin}`}
               >
-                <Linkedin size={17} />
+                <LinkedInIcon size={17} />
               </a>
 
               <a
@@ -40,9 +41,9 @@ const Footer: React.FC = () => {
                 target="_blank"
                 rel="me noopener noreferrer"
                 aria-label="GitHub"
-                className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 transition-colors"
+                className={`p-2 rounded-lg transition-all duration-200 hover:-translate-y-0.5 ${brandTileClasses.github}`}
               >
-                <Github size={17} />
+                <GitHubIcon size={17} />
               </a>
 
               <a
@@ -50,17 +51,9 @@ const Footer: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"
-                className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 transition-colors"
+                className={`p-2 rounded-lg transition-all duration-200 hover:-translate-y-0.5 ${brandTileClasses.whatsapp}`}
               >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="17"
-                  height="17"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                >
-                  <path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.945C.16 5.3 5.36.107 12.02.107c3.181 0 6.167 1.24 8.413 3.488a11.82 11.82 0 0 1 3.497 8.414c-.003 6.658-5.197 11.854-11.861 11.854a11.9 11.9 0 0 1-5.93-1.586L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.593 5.448.003 9.89-4.431 9.894-9.877.003-5.462-4.415-9.89-9.881-9.894-5.452-.003-9.89 4.428-9.894 9.881a9.82 9.82 0 0 0 1.588 5.396l-.999 3.648 3.9-.747zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.149-.173.198-.297.297-.495.099-.198.05-.372-.025-.521-.075-.149-.669-1.611-.916-2.209-.242-.579-.487-.5-.669-.51-.173-.008-.372-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.693.626.711.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z" />
-                </svg>
+                <WhatsAppIcon size={17} />
               </a>
             </div>
           </div>

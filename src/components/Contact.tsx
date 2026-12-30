@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Phone, MapPin, Send, CheckCircle2, AlertCircle, Copy, Check } from 'lucide-react';
-import { GitHubIcon, LinkedInIcon, WhatsAppIcon, GmailIcon, brandTileClasses } from './BrandIcons';
+import { GitHubIcon, LinkedInIcon, DevToIcon, WhatsAppIcon, GmailIcon, brandTileClasses } from './BrandIcons';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import ScrambleText from './ScrambleText';
 
@@ -248,6 +248,16 @@ const Contact: React.FC = () => {
                   className={`p-2.5 rounded-xl transition-all duration-200 hover:-translate-y-0.5 ${brandTileClasses.github}`}
                 >
                   <GitHubIcon size={19} />
+                </a>
+
+                <a
+                  href="https://dev.to/thiyagu-2003"
+                  target="_blank"
+                  rel="me noopener noreferrer"
+                  aria-label="DEV.to"
+                  className={`p-2.5 rounded-xl transition-all duration-200 hover:-translate-y-0.5 ${brandTileClasses.devto}`}
+                >
+                  <DevToIcon size={19} />
                 </a>
 
                 <a

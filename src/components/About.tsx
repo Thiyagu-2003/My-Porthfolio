@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Download, ExternalLink, MapPin, Award, Briefcase, GraduationCap, ChevronDown } from 'lucide-react';
-import { GitHubIcon, LinkedInIcon, WhatsAppIcon, GmailIcon, brandTileClasses } from './BrandIcons';
+import { GitHubIcon, LinkedInIcon, DevToIcon, WhatsAppIcon, GmailIcon, brandTileClasses } from './BrandIcons';
 import { useScrollAnimation, useTimelineProgress } from '../hooks/useScrollAnimation';
 import ScrambleText from './ScrambleText';
 import TimelineTrack from './TimelineTrack';
@@ -123,6 +123,16 @@ const About: React.FC = () => {
                     className={`p-2.5 rounded-xl transition-all duration-200 hover:-translate-y-0.5 ${brandTileClasses.linkedin}`}
                   >
                     <LinkedInIcon size={19} />
+                  </a>
+
+                  <a
+                    href="https://dev.to/thiyagu-2003"
+                    target="_blank"
+                    rel="me noopener noreferrer"
+                    aria-label="DEV.to Profile"
+                    className={`p-2.5 rounded-xl transition-all duration-200 hover:-translate-y-0.5 ${brandTileClasses.devto}`}
+                  >
+                    <DevToIcon size={19} />
                   </a>
 
                   <a

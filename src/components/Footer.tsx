@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowUp } from 'lucide-react';
-import { GitHubIcon, LinkedInIcon, WhatsAppIcon, brandTileClasses } from './BrandIcons';
+import { GitHubIcon, LinkedInIcon, DevToIcon, WhatsAppIcon, brandTileClasses } from './BrandIcons';
 
 const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
@@ -44,6 +44,16 @@ const Footer: React.FC = () => {
                 className={`p-2 rounded-lg transition-all duration-200 hover:-translate-y-0.5 ${brandTileClasses.github}`}
               >
                 <GitHubIcon size={17} />
+              </a>
+
+              <a
+                href="https://dev.to/thiyagu-2003"
+                target="_blank"
+                rel="me noopener noreferrer"
+                aria-label="DEV.to"
+                className={`p-2 rounded-lg transition-all duration-200 hover:-translate-y-0.5 ${brandTileClasses.devto}`}
+              >
+                <DevToIcon size={17} />
               </a>
 
               <a
